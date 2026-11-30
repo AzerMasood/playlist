@@ -169,6 +169,35 @@ body.kbnative #kbSwap{display:block}
 #pv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 #pvX{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;padding:0;font-size:1.4rem;border-radius:50%;background:rgba(0,0,0,.6)}
 #pvMsg{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.95rem;text-shadow:0 0 6px #000;pointer-events:none}
+
+/* ===== Stage 1: messenger features + watch party ===== */
+#chead{flex:none;pointer-events:none;padding:6px 12px 0;font-size:.8rem;color:var(--muted);text-shadow:0 0 6px #000;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chead .on{color:var(--ink)}
+#chead .typ{color:var(--ink);font-style:italic}
+.m .tk{margin-left:6px;font-weight:700;letter-spacing:-.15em;color:var(--muted);pointer-events:auto;cursor:pointer}
+.m .tk.rd{color:#4fc3ff}
+.m .tk.pd{letter-spacing:0}
+.m .ed{font-weight:400;opacity:.8}
+.m.del span.mt{font-style:italic;opacity:.65}
+.m .mn{color:#4fc3ff;font-weight:700}
+.m.ment{border-color:#4fc3ff;background:rgba(79,195,255,.12)}
+.udiv{align-self:center;flex:none;pointer-events:none;font-size:.75em;color:var(--on-accent);background:var(--ink);border-radius:10px;padding:2px 10px;margin:4px 0}
+#cdown{position:absolute;right:12px;z-index:7;bottom:calc(var(--cfh,60px) + 12px);width:44px;height:44px;padding:0;border-radius:50%;background:rgba(0,10,3,.9);border-color:var(--ink);color:var(--ink);font-size:1.2rem;pointer-events:auto}
+#cdown[hidden]{display:none}
+#cdown b{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--on-accent);font-size:.7rem;line-height:20px}
+#cdown b:empty{display:none}
+#ment{flex:none;display:flex;gap:6px;padding:0 8px 4px;overflow-x:auto;pointer-events:auto}
+#ment[hidden]{display:none}
+#ment button{padding:5px 12px;font-size:.85rem;border-radius:12px;background:rgba(0,0,0,.6);color:#4fc3ff;border-color:#4fc3ff}
+#acts{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);pointer-events:auto}
+#acts[hidden]{display:none}
+#acts div{display:flex;flex-direction:column;gap:6px;width:min(92%,360px);margin-bottom:16px}
+#acts button{padding:14px;font-size:1rem;background:rgba(0,10,3,.95)}
+#acts .dang{color:#ff6b6b;border-color:#7a2a2a}
+#pty{flex:none;display:flex;align-items:center;gap:8px;justify-content:center;margin:4px 0 0;font-size:.8rem;color:var(--ink)}
+#pty[hidden]{display:none}
+#pty button{padding:4px 12px;font-size:.8rem}
+@media (max-width:700px){#chead{font-size:.9rem}#pty{font-size:.95rem;margin:0;padding:0 6px 4px}#pty button{font-size:.95rem;padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -184,7 +213,10 @@ body.kbnative #kbSwap{display:block}
 <div id="pv" hidden role="dialog" aria-label="Photo"><img id="pvImg" alt="Photo"><button id="pvX" type="button" aria-label="Close photo">&#10005;</button><div id="pvMsg"></div></div>
 <div id="rp" hidden><div class="rpbox" id="rpbox" role="dialog" aria-label="React to message"></div></div>
 <div id="chat" hidden>
+<div id="chead" aria-live="polite"></div>
 <div id="cmsgs" aria-live="polite"></div>
+<button id="cdown" type="button" hidden aria-label="Scroll to newest">&#8595;<b></b></button>
+<div id="acts" hidden><div><button id="aEdit" type="button">Edit</button><button id="aDel" type="button" class="dang">Delete for everyone</button><button id="aX" type="button">Cancel</button></div></div>
 <div id="gp" hidden>
 <div class="gphead"><input id="gq" type="text" inputmode="none" enterkeyhint="search" placeholder="Search GIPHY" autocomplete="off" aria-label="Search GIFs"><button id="gx" type="button" aria-label="Close GIF search">&#10005;</button></div>
 <div id="gres"></div>
@@ -192,6 +224,7 @@ body.kbnative #kbSwap{display:block}
 </div>
 <div id="cnote" aria-live="polite"></div>
 <div id="sug" hidden></div>
+<div id="ment" hidden></div>
 <div id="kb" hidden></div>
 <div id="rbar" hidden><span id="rtxt"></span><button id="rclose" type="button" aria-label="Cancel reply">&#10005;</button></div>
 <div class="cform"><button id="attBtn" class="att" type="button" aria-label="Send a photo" title="Send a photo">+</button><input id="attFile" type="file" accept="image/*" multiple hidden><button id="kbSwap" type="button" aria-label="Use the Playlist keyboard" title="Use the Playlist keyboard">&#9000;</button><textarea id="ctext" rows="1" inputmode="none" enterkeyhint="send" maxlength="500" placeholder="Message" autocomplete="off" aria-label="Message"></textarea><button id="gifBtn" type="button">GIF</button>
@@ -209,6 +242,7 @@ body.kbnative #kbSwap{display:block}
 <button id="toList" type="button">List</button>
 </div>
 <div class="now" id="now" aria-live="polite"></div>
+<div id="pty" hidden><span id="ptyTxt"></span><button id="ptyJoin" type="button">Join</button><button id="ptyLeave" type="button">Leave</button></div>
 </div>
 <h1>Our playlist</h1>
 <div id="join">
@@ -229,6 +263,8 @@ body.kbnative #kbSwap{display:block}
 <div class="foot">
 <button id="rename" type="button">Change name</button>
 <button id="kbPref" type="button">Keyboard: Playlist</button>
+<button id="presPref" type="button">Online status: Shown</button>
+<button id="partyBtn" type="button">Start watch party</button>
 <button id="leave" type="button">Leave group</button>
 <button id="clear" type="button">Clear list</button>
 </div>
@@ -237,6 +273,7 @@ body.kbnative #kbSwap{display:block}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 var kbNative=false;try{kbNative=localStorage.getItem('kbMode')==='phone'}catch(e){}
@@ -314,7 +351,7 @@ function ytGo(id){
   if(ytPlayer&&ytPlayer.loadVideoById){ytPlayer.loadVideoById(id);return}
   ytPlayer=new YT.Player('ytBox',{width:'100%',height:'100%',videoId:id,playerVars:{playsinline:1,rel:0,autoplay:1},events:{
     onReady:e=>e.target.playVideo(),
-    onStateChange:e=>{if(e.data===0&&list[idx]&&list[idx].p==='yt')next()},
+    onStateChange:e=>{ptyOnState(e.data);if(e.data===0&&list[idx]&&list[idx].p==='yt')next()},
     onError:()=>{if(list[idx]&&list[idx].p==='yt'){say('Skipped a YouTube video that can’t be played here.');setTimeout(next,800)}}
   }});
 }
@@ -369,6 +406,7 @@ function playAt(i){
   $('now').textContent=(i+1)+' of '+list.length+' · '+NAMES[v.p];
   if(v.p==='yt')ytGo(v.id);else if(v.p==='fb')fbGo(v.url);else if(v.p==='gif')gifGo(v);else igGo(v);
   render();say('');
+  if(inParty&&Date.now()>ptyApplyUntil&&(!party||party.k!==v.key))setTimeout(()=>ptyPush('play',0),50);
 }
 function next(){playAt(idx+1)}
 $('toList').onclick=()=>$('addSec').scrollIntoView({behavior:'smooth'});
@@ -423,11 +461,29 @@ function uploadLocal(){
 let cref=null,cid='',cmsgs=[];
 try{cid=localStorage.getItem('cid')||''}catch(e){}
 if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('cid',cid)}catch(e){}}
+const legacyCid=cid;let authOK=false;
+var divKey=null,downNew=0,lastRendered='',pend={},rcpts={},pres={},typing={},hidePres=false;try{hidePres=localStorage.getItem('hidePres')==='1'}catch(e){}
+/* anonymous Firebase sign-in: one hidden account per phone; passcode still picks the group. Falls back to the old device id if sign-in isn't available. */
+let authP=null;
+function ensureAuth(){
+  if(authP)return authP;
+  authP=new Promise(done=>{
+    let fin=false;const end=u=>{if(fin)return;fin=true;if(u){authOK=true;cid=u.uid}done()};
+    try{
+      const a=firebase.auth();
+      const off=a.onAuthStateChanged(u=>{off();if(u)end(u);else a.signInAnonymously().then(r=>end(r.user)).catch(e=>{console.warn('anon sign-in failed',e&&e.code);end(null)})});
+      setTimeout(()=>end(null),15000);
+    }catch(e){end(null)}
+  });
+  return authP;
+}
+const isMine=m=>m.c===cid||(!!legacyCid&&m.c===legacyCid)||(!!m.u&&m.u===cid);
+const canOwn=m=>authOK?m.u===cid:(m.c===cid||m.c===legacyCid);
 let myName='';try{myName=(localStorage.getItem('chatName')||'').trim();$('cname').value=myName}catch(e){}
 const chatOpen=()=>!$('chat').hidden;
 function seenKey(){try{return localStorage.getItem('chatSeen:'+gid)||''}catch(e){return ''}}
 function updateChatBtn(){const s=seenKey();const n=chatOpen()?0:cmsgs.filter(m=>m.key>s&&m.c!==cid&&!parse(m.t||'')).length;$('chatBtn').textContent=n?'Chat ('+n+')':'Chat'}
-function markSeen(){const last=cmsgs.length?cmsgs[cmsgs.length-1].key:'';if(last){try{localStorage.setItem('chatSeen:'+gid,last)}catch(e){}}updateChatBtn()}
+function markSeen(){const last=cmsgs.length?cmsgs[cmsgs.length-1].key:'';if(last){try{localStorage.setItem('chatSeen:'+gid,last)}catch(e){}}rcptMark('r');updateChatBtn()}
 const GIF_LIFE=5000;let srvOff=0,gifT=null,stickBottom=false,editKey=null,editEl=null,editOrig="",editAt=0,chatDirty=false;
 function srvNow(){return Date.now()+srvOff}
 const ekey=e=>Array.from(e).map(c=>c.codePointAt(0).toString(16)).join('_');
@@ -465,7 +521,7 @@ function bindBubble(d,m,mine){
   d.addEventListener('pointerdown',e=>{
     if(editKey)return;
     moved=false;long=false;sw=false;armed=false;dx=0;sx=e.clientX;sy=e.clientY;
-    if(mine&&m.t)tm=setTimeout(()=>{long=true;startEdit(m,d)},500);
+    if(mine&&canOwn(m)&&!m.del)tm=setTimeout(()=>{long=true;openActs(m,d)},500);
   });
   d.addEventListener('pointermove',e=>{
     if(editKey)return;
@@ -492,7 +548,7 @@ function bindBubble(d,m,mine){
 }
 function startEdit(m,d){
   if(editKey)return;
-  const span=d.querySelector('span');if(!span)return;
+  const span=d.querySelector('span.mt');if(!span)return;
   buzz(22);
   const el=document.createElement('textarea');
   el.rows=1;el.className='medit';el.value=m.t;el.maxLength=500;
@@ -519,7 +575,7 @@ function commitEdit(){
   editKey=null;editEl=null;
   if(kbTarget===el)kbTarget=$('ctext');
   if(!$('kb').hidden&&chatOpen())$('ctext').focus({preventScroll:true});
-  if(v&&v!==orig&&cref)cref.child(key).update({t:v}).catch(()=>chatNote('Could not save the edit.'));
+  if(v&&v!==orig&&cref)cref.child(key).update({t:v,e:firebase.database.ServerValue.TIMESTAMP}).catch(()=>chatNote('Could not save the edit.'));
   chatDirty=false;renderChat();
 }
 function renderChat(){
@@ -532,17 +588,22 @@ function renderChat(){
     return true;
   }).slice(-100);
   vis.forEach(m=>{
-    const mine=m.c===cid;
+    const mine=isMine(m);
     const d=document.createElement('div');d.className='m'+(mine?' me':'');d.dataset.k=m.key;
     const b=document.createElement('b');const t=m.ts?new Date(m.ts):null;
     b.textContent=(m.n||'Someone')+(t?' · '+t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'');
+    if(m.e&&!m.del){const e=document.createElement('i');e.className='ed';e.textContent=' · edited';b.append(e)}
+    if(mine&&!m.del)b.append(tickEl(m));
+    if(divKey&&m.key===divKey){const u=document.createElement('div');u.className='udiv';u.textContent='Unread messages';box.append(u)}
+    if(m.del){d.classList.add('del');const x=document.createElement('span');x.className='mt';x.textContent='🚫 This message was deleted';d.append(b,x);bindBubble(d,m,mine);box.append(d);return}
+    if(m.t&&mentionsMe(m.t)&&!mine)d.classList.add('ment');
     d.append(b);
     if(m.rt){
       const q=document.createElement('div');q.className='rq';q.textContent=(m.rt.n||'')+': '+(m.rt.t||'');
       q.addEventListener('click',e=>{e.stopPropagation();jumpTo(m.rt.k)});
       d.append(q);
     }
-    if(m.t){const x=document.createElement('span');x.textContent=m.t;d.append(x)}
+    if(m.t){const x=document.createElement('span');x.className='mt';fillMentions(x,m.t);d.append(x)}
     if(m.p&&m.p.k)d.append(photoEl(m,box));
     if(m.g&&okGif(m.g))d.append(gifEl(m));
     const rx=m.r?Object.keys(m.r).filter(k=>m.r[k]&&Object.keys(m.r[k]).length).sort():[];
@@ -561,8 +622,9 @@ function renderChat(){
     bindBubble(d,m,mine);
     box.append(d);
   });
-  if(atEnd||stickBottom){box.scrollTop=box.scrollHeight;stickBottom=false}
-  else box.scrollTop=prev;
+  if(atEnd||stickBottom){box.scrollTop=box.scrollHeight;stickBottom=false;downNew=0}
+  else{box.scrollTop=prev;const L=cmsgs.length?cmsgs[cmsgs.length-1]:null;if(L&&L.key!==lastRendered&&!isMine(L))downNew++}
+  lastRendered=cmsgs.length?cmsgs[cmsgs.length-1].key:'';updDown();
   clearTimeout(gifT);
   if(nextExpiry<Infinity)gifT=setTimeout(renderChat,Math.max(50,nextExpiry-srvNow()+50));
 }
@@ -571,7 +633,7 @@ function startChat(id){
   cref=db.ref('groups/'+id+'/chat');
   cref.limitToLast(100).on('value',snap=>{
     const arr=[];snap.forEach(ch=>{arr.push(Object.assign({key:ch.key},ch.val()))});
-    cmsgs=arr;renderChat();if(chatOpen())markSeen();else updateChatBtn();
+    cmsgs=arr;rcptMark('d');renderChat();if(chatOpen())markSeen();else updateChatBtn();
   });
 }
 let noteT=null;
@@ -582,6 +644,7 @@ function commitName(){
   const v=$('cname').value.trim();
   if(!v){$('cname').focus();return}
   myName=v;try{localStorage.setItem('chatName',v)}catch(e){}
+  presWrite();rcptMark('d');
   updateNameRow();$('ctext').focus();
 }
 function sendChat(){
@@ -599,10 +662,10 @@ function sendChat(){
   }
   if(!myName){$('ctext').value=text;focusName();return}
   stickBottom=true;
-  const o={n:myName,t:text,c:cid,ts:firebase.database.ServerValue.TIMESTAMP};
+  const o={n:myName,t:text,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP};
   if(replyTo)o.rt={k:replyTo.k,n:replyTo.n,t:replyTo.t};
-  cref.push(o).catch(e=>say('Could not send ('+(e.code||'error')+').'));
-  clearReply();learnWords(text);
+  sendMsg(o);
+  clearReply();learnWords(text);typingStop();
   $('ctext').value='';fitBox($('ctext'));kbAuto();
 }
 const GIPHY_KEY='hZ2zopZIQnRTkyWS1DQYAMqYh5Z4rBA5';
@@ -640,9 +703,9 @@ function sendGif(url){
   $('gp').hidden=true;$('chat').classList.remove('gifopen');
   if(!myName){focusName();return}
   stickBottom=true;
-  const o={n:myName,g:url,c:cid,ts:firebase.database.ServerValue.TIMESTAMP};
+  const o={n:myName,g:url,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP};
   if(replyTo)o.rt={k:replyTo.k,n:replyTo.n,t:replyTo.t};
-  cref.push(o).catch(e=>say('Could not send ('+(e.code||'error')+').'));
+  sendMsg(o);
   clearReply();
   $('ctext').focus();
 }
@@ -725,12 +788,12 @@ async function sendPhotos(files){
       const th=await phEncode(bmp,TH_MAX,40*1024,.7);
       if(bmp.close)try{bmp.close()}catch(e){}
       const mref=db.ref('groups/'+gid+'/media').push();
-      await mref.set({th:th.url,f:full.url,c:cid,ts:firebase.database.ServerValue.TIMESTAMP});
+      await mref.set({th:th.url,f:full.url,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP});
       phCache[mref.key+'/th']=Promise.resolve(th.url);phCache[mref.key+'/f']=Promise.resolve(full.url);
       stickBottom=true;
-      const o={n:myName,p:{k:mref.key,w:full.w,h:full.h},c:cid,ts:firebase.database.ServerValue.TIMESTAMP};
+      const o={n:myName,p:{k:mref.key,w:full.w,h:full.h},c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP};
       if(replyTo&&i===0)o.rt={k:replyTo.k,n:replyTo.n,t:replyTo.t};
-      await cref.push(o);
+      await sendMsg(o);
       if(i===0)clearReply();
       buzz(18);
     }catch(e){chatNote(e&&e.message==='decode'?'That photo type can’t be opened here. Try a JPG or PNG.':'Could not send the photo ('+((e&&(e.code||e.message))||'error')+').');phBusy=false;return}
@@ -740,6 +803,193 @@ async function sendPhotos(files){
 $('attBtn').addEventListener('mousedown',e=>e.preventDefault());
 $('attBtn').onclick=()=>{if(phBusy)return;if(!myName){focusName();return}$('attFile').value='';$('attFile').click()};
 $('attFile').addEventListener('change',e=>sendPhotos(e.target.files));
+
+/* ===== Stage 1: ticks, receipts, typing, presence, mentions, delete, scroll button ===== */
+const TSV=()=>firebase.database.ServerValue.TIMESTAMP;
+function sendMsg(o){
+  const r=cref.push(o);pend[r.key]=1;
+  const p=Promise.resolve(r).then(()=>{delete pend[r.key];renderChat()});
+  p.catch(e=>{delete pend[r.key];say('Could not send ('+(e.code||'error')+').');renderChat()});
+  return p;
+}
+function others(){return Object.keys(rcpts).filter(u=>u!==cid&&u!==legacyCid)}
+function tickEl(m){
+  const t=document.createElement('span');t.className='tk';
+  if(pend[m.key]){t.textContent='🕓';t.classList.add('pd');t.title='Sending';return t}
+  const o=others(),rd=o.filter(u=>(rcpts[u].r||'')>=m.key),dl=o.filter(u=>(rcpts[u].d||'')>=m.key);
+  if(o.length&&rd.length===o.length){t.textContent='✓✓';t.classList.add('rd');t.title='Read'}
+  else if(dl.length){t.textContent='✓✓';t.title='Delivered'}
+  else{t.textContent='✓';t.title='Sent'}
+  t.addEventListener('pointerdown',e=>e.stopPropagation());t.addEventListener('pointerup',e=>e.stopPropagation());
+  t.addEventListener('click',e=>{e.stopPropagation();const nm=u=>(rcpts[u].n||'Someone');
+    const r2=o.filter(u=>(rcpts[u].r||'')>=m.key),d2=o.filter(u=>(rcpts[u].d||'')>=m.key&&r2.indexOf(u)<0);
+    chatNote((r2.length?'Seen by '+r2.map(nm).join(', '):'Not seen yet')+(d2.length?' · Delivered to '+d2.map(nm).join(', '):''))});
+  return t;
+}
+function rcptMark(kind){
+  if(!gid||!cmsgs.length)return;
+  const last=cmsgs[cmsgs.length-1].key,me=rcpts[cid]||{};
+  const up={};if((me.d||'')<last)up.d=last;if(kind==='r'&&(me.r||'')<last)up.r=last;
+  if(!Object.keys(up).length&&me.n===myName)return;
+  up.n=myName||'Someone';
+  rcpts[cid]=Object.assign({},me,up);
+  db.ref('groups/'+gid+'/rcpt/'+cid).update(up).catch(()=>{});
+}
+/* @mentions */
+const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function knownNames(){const n=new Set();cmsgs.forEach(m=>{if(m.n)n.add(m.n)});Object.values(pres).forEach(p=>{if(p&&p.n)n.add(p.n)});Object.values(rcpts).forEach(p=>{if(p&&p.n)n.add(p.n)});n.delete(myName);return Array.from(n).filter(x=>x.length<=20)}
+function mentionsMe(t){return !!myName&&new RegExp('(^|\\s)@'+escRe(myName)+'(?![\\w])','i').test(t)}
+function fillMentions(el,t){
+  const parts=t.split(/(@[\w.\-]{1,20})/);
+  parts.forEach((x,i)=>{if(i%2){const s=document.createElement('span');s.className='mn';s.textContent=x;el.append(s)}else if(x)el.append(document.createTextNode(x))});
+}
+function mentionSuggest(){
+  const el=$('ctext'),p=el.selectionStart==null?el.value.length:el.selectionStart,mm=el.value.slice(0,p).match(/(^|\s)@([\w.\-]{0,20})$/);
+  const box=$('ment');if(!mm){box.hidden=true;return}
+  const q=mm[2].toLowerCase(),c=knownNames().filter(n=>n.toLowerCase().startsWith(q)).slice(0,6);
+  if(!c.length){box.hidden=true;return}
+  box.textContent='';
+  c.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent='@'+n;
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.onclick=()=>{const v=el.value,st=p-mm[2].length-1;el.value=v.slice(0,st)+'@'+n+' '+v.slice(p);const np=st+n.length+2;try{el.setSelectionRange(np,np)}catch(x){}box.hidden=true;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus({preventScroll:true})};
+    box.append(b)});
+  box.hidden=false;
+}
+/* typing indicator */
+let typT=null,typLast=0;
+function typingPing(){
+  if(!gid||!myName||!$('ctext').value.trim()){typingStop();return}
+  const now=Date.now();
+  if(now-typLast>3000){typLast=now;db.ref('groups/'+gid+'/typing/'+cid).set({n:myName,ts:TSV()}).catch(()=>{})}
+  clearTimeout(typT);typT=setTimeout(typingStop,5000);
+}
+function typingStop(){clearTimeout(typT);if(typLast&&gid){typLast=0;db.ref('groups/'+gid+'/typing/'+cid).remove().catch(()=>{})}}
+/* presence + header */
+function agoTxt(ts){const s=Math.max(0,(srvNow()-ts)/1000);if(s<60)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return new Date(ts).toLocaleDateString()}
+function renderHead(){
+  const h=$('chead');if(!h)return;h.textContent='';
+  const now=srvNow(),ty=Object.keys(typing).filter(u=>u!==cid&&typing[u]&&now-(typing[u].ts||0)<7000).map(u=>typing[u].n||'Someone');
+  if(ty.length){const s=document.createElement('span');s.className='typ';s.textContent=(ty.length>2?ty.length+' people are':ty.join(' and ')+(ty.length>1?' are':' is'))+' typing…';h.append(s);return}
+  const ps=Object.keys(pres).filter(u=>u!==cid&&pres[u]&&!pres[u].hide&&pres[u].n);
+  const on=ps.filter(u=>pres[u].on).map(u=>pres[u].n),off=ps.filter(u=>!pres[u].on&&pres[u].last).sort((a,b)=>pres[b].last-pres[a].last);
+  if(on.length){const s=document.createElement('span');s.className='on';s.textContent='● '+on.slice(0,3).join(', ')+(on.length>3?' +'+(on.length-3):'')+' online';h.append(s)}
+  if(off.length){h.append(document.createTextNode((on.length?' · ':'')+pres[off[0]].n+' last seen '+agoTxt(pres[off[0]].last)))}
+}
+setInterval(()=>{if(chatOpen())renderHead()},15000);
+let presRef=null;
+function presWrite(){
+  if(!presRef)return;
+  const n=myName||'Someone';
+  try{presRef.onDisconnect().cancel()}catch(e){}
+  if(hidePres){presRef.onDisconnect().set({n,hide:true}).catch(()=>{});presRef.set({n,hide:true}).catch(()=>{})}
+  else{presRef.onDisconnect().update({on:false,last:TSV()}).catch(()=>{});presRef.set({n,on:true,last:TSV()}).catch(()=>{})}
+}
+function startSocial(id){
+  presRef=db.ref('groups/'+id+'/presence/'+cid);
+  db.ref('groups/'+id+'/typing/'+cid).onDisconnect().remove().catch(()=>{});
+  db.ref('.info/connected').on('value',s=>{if(s.val())presWrite()});
+  db.ref('groups/'+id+'/presence').on('value',s=>{pres=s.val()||{};renderHead()});
+  db.ref('groups/'+id+'/typing').on('value',s=>{typing=s.val()||{};renderHead();if(Object.keys(typing).some(u=>u!==cid))setTimeout(renderHead,7100)});
+  db.ref('groups/'+id+'/rcpt').on('value',s=>{rcpts=s.val()||{};if(chatOpen()&&!editKey)renderChat()});
+  $('presPref').textContent='Online status: '+(hidePres?'Hidden':'Shown');
+}
+$('presPref').onclick=()=>{hidePres=!hidePres;try{localStorage.setItem('hidePres',hidePres?'1':'0')}catch(e){}$('presPref').textContent='Online status: '+(hidePres?'Hidden':'Shown');presWrite();chatNote(hidePres?'Others won’t see when you’re online.':'Others can see when you’re online.')};
+/* scroll-to-newest button */
+function updDown(){
+  const box=$('cmsgs'),far=box.scrollHeight-box.scrollTop-box.clientHeight>200;
+  if(!far)downNew=0;
+  $('cdown').hidden=!far;$('cdown').querySelector('b').textContent=downNew?String(downNew):'';
+  const cf=document.querySelector('.cform');if(cf)$('chat').style.setProperty('--cfh',(($('chat').getBoundingClientRect().bottom-cf.getBoundingClientRect().top)||60)+'px');
+}
+$('cmsgs').addEventListener('scroll',updDown,{passive:true});
+$('cdown').addEventListener('mousedown',e=>e.preventDefault());
+$('cdown').onclick=()=>{const b=$('cmsgs');b.scrollTop=b.scrollHeight;downNew=0;updDown()};
+/* long-press actions: edit / delete for everyone (own messages only) */
+let actM=null,actD=null,actAt=0;
+function openActs(m,d){actM=m;actD=d;actAt=Date.now();buzz(22);$('aEdit').hidden=!m.t;$('acts').hidden=false}
+function closeActs(){$('acts').hidden=true;actM=actD=null}
+$('acts').addEventListener('click',e=>{if(e.target===$('acts')&&Date.now()-actAt>350)closeActs()});
+$('aX').onclick=closeActs;
+$('aEdit').onclick=()=>{if(Date.now()-actAt<350)return;const m=actM,d=actD;closeActs();if(m&&d)startEdit(m,d)};
+$('aDel').onclick=()=>{
+  if(Date.now()-actAt<350)return;const m=actM;closeActs();if(!m||!cref)return;
+  cref.child(m.key).update({del:true,t:null,g:null,p:null,rt:null,r:null,e:null}).catch(()=>chatNote('Could not delete.'));
+  if(m.p&&m.p.k&&PH_KEY.test(m.p.k))db.ref('groups/'+gid+'/media/'+m.p.k).remove().catch(()=>{});
+  buzz(18);
+};
+
+/* ===== Watch party: one shared YouTube position for everyone who joins ===== */
+let party=null,inParty=false,ptyApplyUntil=0,ptyTick=null,ptyLastPos=-1,ptyLastAt=0,ptyRef=null;
+const ptyExpected=p=>p.st==='play'?p.pos+Math.max(0,(srvNow()-p.at)/1000):p.pos;
+function ytOK(){return ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getCurrentTime}
+function partyListen(id){
+  ptyRef=db.ref('groups/'+id+'/party');
+  ptyRef.on('value',s=>{party=s.val();if(!party)inParty=false;ptyUI();if(inParty)ptyApply()});
+}
+function ptyUI(){
+  const box=$('pty');
+  $('partyBtn').textContent=party?(party.host===cid?'End watch party':'Watch party is on'):'Start watch party';
+  if(!party){box.hidden=true;return}
+  box.hidden=false;
+  $('ptyTxt').textContent='🎉 Watch party'+(party.hn?' · '+party.hn+(party.host===cid?' (you)':'')+' hosting':'')+(inParty?' · synced':'');
+  $('ptyJoin').hidden=inParty;$('ptyLeave').hidden=!inParty;
+}
+function ptyCur(){const v=list[idx];return v?v:null}
+function ptyPush(st,posOverride){
+  if(!inParty||!ptyRef||Date.now()<ptyApplyUntil)return;
+  const v=ptyCur();if(!v)return;
+  let pos=0;if(v.p==='yt'&&ytOK())pos=posOverride!=null?posOverride:ytPlayer.getCurrentTime()||0;
+  ptyRef.update({k:v.key,vid:v.p==='yt'?v.id:'',st:st,pos:Math.round(pos*10)/10,at:TSV(),by:cid}).catch(()=>{});
+}
+function ptyApply(){
+  const p=party;if(!p||!inParty)return;
+  const i=list.findIndex(x=>x.key===p.k);
+  if(i<0){if(list.length)chatNote('The party video isn’t in your list yet.');return}
+  ptyApplyUntil=Date.now()+1500;
+  if(i!==idx){playAt(i);ptyApplyUntil=Date.now()+2500}
+  const v=list[i];
+  if(v.p!=='yt'){say('Watch party syncs YouTube only. This one plays on its own.');$('ptyTxt').textContent+=' · YouTube only, this one isn’t synced';return}
+  const go=()=>{
+    if(!ytOK()){setTimeout(go,400);return}
+    ptyApplyUntil=Date.now()+1500;
+    const want=ptyExpected(party),cur=ytPlayer.getCurrentTime()||0;
+    if(Math.abs(cur-want)>1.5)ytPlayer.seekTo(want,true);
+    const stt=ytPlayer.getPlayerState();
+    if(party.st==='play'&&stt!==1)ytPlayer.playVideo();
+    if(party.st==='pause'&&stt===1)ytPlayer.pauseVideo();
+    ptyLastPos=want;ptyLastAt=Date.now();
+  };
+  go();
+}
+function ptyOnState(st){ /* local YouTube events -> party */
+  if(!inParty||Date.now()<ptyApplyUntil)return;
+  if(party&&ytOK()&&list[idx]&&party.k===list[idx].key&&((st===1&&party.st==='play')||(st===2&&party.st==='pause'))&&Math.abs((ytPlayer.getCurrentTime()||0)-ptyExpected(party))<2)return;
+  if(st===1)ptyPush('play');else if(st===2)ptyPush('pause');
+}
+function ptyWatch(){ /* detect local seeks (YouTube has no seek event) */
+  clearInterval(ptyTick);
+  ptyTick=setInterval(()=>{
+    if(!inParty||!ytOK()||!list[idx]||list[idx].p!=='yt')return;
+    const cur=ytPlayer.getCurrentTime()||0,now=Date.now(),playing=ytPlayer.getPlayerState()===1;
+    if(ptyLastPos>=0&&now>ptyApplyUntil){const exp=ptyLastPos+(playing?(now-ptyLastAt)/1000:0);if(Math.abs(cur-exp)>2.5)ptyPush(playing?'play':'pause',cur)}
+    ptyLastPos=cur;ptyLastAt=now;
+    if(party&&now>ptyApplyUntil&&party.k===list[idx].key){const want=ptyExpected(party);if(Math.abs(cur-want)>3&&party.by!==cid)ptyApply()}
+  },1000);
+}
+function ptyJoin(){inParty=true;ptyUI();ptyWatch();ptyApply();chatNote('Joined the watch party.')}
+function ptyLeave(){inParty=false;clearInterval(ptyTick);ptyUI()}
+$('ptyJoin').onclick=ptyJoin;$('ptyLeave').onclick=ptyLeave;
+$('partyBtn').onclick=()=>{
+  if(!gid||!ptyRef)return;
+  if(party&&party.host===cid){ptyRef.remove().catch(()=>{});ptyLeave();return}
+  if(party){ptyJoin();$('deck').scrollIntoView({behavior:'smooth'});return}
+  if(!list.length){say('Add a video first.');return}
+  if(idx<0)playAt(0);
+  const v=list[idx];inParty=true;ptyWatch();
+  const pos=v.p==='yt'&&ytOK()?ytPlayer.getCurrentTime()||0:0;
+  ptyRef.set({host:cid,hn:myName||'Someone',k:v.key,vid:v.p==='yt'?v.id:'',st:'play',pos:Math.round(pos*10)/10,at:TSV(),by:cid}).catch(e=>say('Could not start the party ('+(e.code||'error')+').'));
+  $('deck').scrollIntoView({behavior:'smooth'});
+};
 
 function setVH(){const vv=window.visualViewport;const h=kbNative&&vv?Math.min(vv.height,document.documentElement.clientHeight||vv.height):(document.documentElement.clientHeight||window.innerHeight);document.documentElement.style.setProperty('--vh',Math.round(h)+'px');if(kbNative&&vv&&vv.offsetTop)window.scrollTo(0,0)}
 if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(kbNative)setVH()});
@@ -1053,16 +1303,17 @@ $('rp').addEventListener('click',e=>{if(e.target===$('rp')&&Date.now()-rpAt>300)
 $('csend').onclick=sendChat;
 $('cok').onclick=commitName;
 $('ctext').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendChat()}});
-$('ctext').addEventListener('input',()=>fitBox($('ctext')));
+$('ctext').addEventListener('input',()=>{fitBox($('ctext'));typingPing();mentionSuggest()});
 $('cname').addEventListener('keydown',e=>{if(e.key==='Enter')commitName()});
 $('gq').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(gTimer);gLoad($('gq').value.trim())}});
 $('chatBtn').onclick=()=>{
   const c=$('chat');c.hidden=!c.hidden;$('gp').hidden=true;c.classList.remove('gifopen');
   if(!c.hidden){
-    renderChat();$('cmsgs').scrollTop=$('cmsgs').scrollHeight;markSeen();updateNameRow();
+    {const s0=seenKey();const f=cmsgs.find(m=>m.key>s0&&!isMine(m)&&!parse(m.t||''));divKey=f?f.key:null}
+    renderChat();const dv=$('cmsgs').querySelector('.udiv');if(dv)dv.scrollIntoView({block:'start'});else $('cmsgs').scrollTop=$('cmsgs').scrollHeight;markSeen();updateNameRow();
     if(myName)$('ctext').focus();else $('cname').focus();
   }else{
-    $('kb').hidden=true;closeReact();closePhoto();sugHide();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    $('kb').hidden=true;closeReact();closePhoto();sugHide();divKey=null;closeActs();$('ment').hidden=true;typingStop();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     updateNameRow();updateChatBtn();
   }
 };
@@ -1075,7 +1326,7 @@ $('rename').onclick=()=>{
 };
 function connect(id){
   gid=id;document.body.classList.remove('nogroup');
-  ref=db.ref('groups/'+id+'/videos');startChat(id);
+  ref=db.ref('groups/'+id+'/videos');startChat(id);startSocial(id);partyListen(id);
   const tag='Group ID '+id.slice(0,4);
   $('grp').textContent=tag+' · connecting…';
   db.ref('.info/connected').on('value',s=>{$('grp').textContent=tag+(s.val()?' · connected':' · offline')+'. Everyone with your passcode shares this list.'});
@@ -1091,13 +1342,13 @@ $('joinBtn').onclick=async()=>{
   if(c.trim().length<8){$('joinMsg').textContent='The passcode needs at least 8 characters.';return}
   const id=await hashCode(c);
   try{localStorage.setItem('groupId',id)}catch(e){}
-  connect(id);
+  await ensureAuth();connect(id);
 };
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
 $('leave').onclick=()=>{if(confirm('Leave the group on this phone? You can rejoin with the passcode.')){try{localStorage.removeItem('groupId')}catch(e){}location.reload()}};
 function start(){
   let id=null;try{id=localStorage.getItem('groupId')}catch(e){}
-  if(id)connect(id);else{document.body.classList.add('nogroup');const d=$('sharedone');if(d)d.remove()}
+  if(id)ensureAuth().then(()=>connect(id));else{document.body.classList.add('nogroup');const d=$('sharedone');if(d)d.remove()}
 }
 importShare();render();start();
 </script>
