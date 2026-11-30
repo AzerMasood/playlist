@@ -1059,8 +1059,9 @@ function kbPress(k){
 const kbEl=$('kb');
 const buzz=ms=>{try{
   const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
-  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){H.impact({style:ms>=18?'MEDIUM':'LIGHT'}).catch(()=>{});return}
-  if(navigator.vibrate)navigator.vibrate(Math.max(12,ms));
+  const d=Math.min(40,Math.max(20,ms*2));
+  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){H.vibrate({duration:d}).catch(()=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(x){}});return}
+  if(navigator.vibrate)navigator.vibrate(d);
 }catch(e){}};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('kk')&&!b.disabled)buzz(10)},true);
 let spX=null,spDrag=false,spAcc=0;
