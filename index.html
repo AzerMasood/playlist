@@ -77,8 +77,11 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 .kk.w12{flex:1.2 1 0}.kk.w15{flex:1.5 1 0}.kk.w2{flex:2 1 0}.kk.sp{flex:4 1 0;font-size:.85rem;color:var(--muted)}
 .kk.go{border-color:var(--ink);font-weight:800}
 .kk{transition:transform .26s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease-out;will-change:transform}
-.kk.pr{transform:translateY(1px) scale(.93);box-shadow:inset 0 2px 6px rgba(0,0,0,.65),inset 0 0 0 60px rgba(25,255,60,.24),0 0 14px rgba(25,255,60,.55);transition-duration:0s}
-@media (prefers-reduced-motion:reduce){.kk{transition:none;will-change:auto}.kk.pr{transform:none}}
+.kk.pr{transform:translateY(1px) scale(.94);box-shadow:inset 0 2px 5px rgba(0,0,0,.55);transition-duration:0s}
+#kb{position:relative}
+.rpw{position:absolute;overflow:hidden;pointer-events:none;z-index:2;contain:strict}
+.rpw i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(200,255,210,.75) 0,rgba(60,255,100,.45) 40%,rgba(25,255,60,.18) 62%,rgba(25,255,60,0) 72%);mix-blend-mode:screen;opacity:0;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.kk{transition:none;will-change:auto}.kk.pr{transform:none;box-shadow:inset 0 0 0 60px rgba(25,255,60,.22)}.rpw{display:none}}
 #cnote{flex:none;padding:0 12px 4px;font-size:.8rem;color:var(--ink);text-shadow:0 0 6px #000;pointer-events:none}
 #cnote:empty{display:none}
 .m{max-width:85%;padding:5px 9px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(25,255,60,.15);text-shadow:0 1px 3px rgba(0,0,0,.9);align-self:flex-start;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
@@ -159,12 +162,17 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 @media (max-width:700px){
   #kb{padding-top:14px;position:relative}
   #kb::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:rgba(25,255,60,.35)}
+  body.kbs-xs #kb{gap:5px}body.kbs-xs .kr{gap:3px}body.kbs-xs .kk{height:36px;font-size:1rem;border-radius:8px}body.kbs-xs .kk.sp{font-size:.8rem}body.kbs-xs .kk.w12,body.kbs-xs .kk.w15{font-size:.95rem}
   body.kbs-s #kb{gap:6px}body.kbs-s .kr{gap:4px}body.kbs-s .kk{height:42px;font-size:1.15rem;border-radius:9px}body.kbs-s .kk.sp{font-size:.9rem}
   body.kbs-l #kb{gap:9px}body.kbs-l .kr{gap:6px}body.kbs-l .kk{height:58px;font-size:1.5rem;border-radius:11px}body.kbs-l .kk.sp{font-size:1.1rem}body.kbs-l .kk.w12,body.kbs-l .kk.w15{font-size:1.3rem}
   body.kbs-xl #kb{gap:10px}body.kbs-xl .kr{gap:6px}body.kbs-xl .kk{height:66px;font-size:1.7rem;border-radius:12px}body.kbs-xl .kk.sp{font-size:1.2rem}body.kbs-xl .kk.w12,body.kbs-xl .kk.w15{font-size:1.3rem}
 }
 @media (max-width:700px){.cform .att{font-size:1.35rem;line-height:1;padding-left:12px;padding-right:12px}}
 #kbSwap{display:none}
+#micBtn svg{width:1.15em;height:1.15em;display:block}
+#micBtn.on{background:rgba(25,255,60,.3);border-color:var(--ink);box-shadow:0 0 12px rgba(25,255,60,.6);animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 3px rgba(25,255,60,.25)}}
+@media (prefers-reduced-motion:reduce){#micBtn.on{animation:none}}
 body.kbnative #kbSwap{display:block}
 .phmsg{display:inline-flex;align-items:center;gap:8px;margin-top:3px;padding:3px 10px 3px 3px;border-radius:12px;background:rgba(25,255,60,.08);border:1px solid rgba(25,255,60,.25);cursor:zoom-in;-webkit-touch-callout:none;max-width:100%}
 .phmsg .pht{flex:none;width:48px;height:48px;border-radius:9px;overflow:hidden;background:rgba(25,255,60,.12)}
@@ -191,7 +199,7 @@ body.kbnative #kbSwap{display:block}
 .m.del span.mt{font-style:italic;opacity:.65}
 .m .mn{color:#4fc3ff;font-weight:700}
 .m.ment{border-color:#4fc3ff;background:rgba(79,195,255,.12)}
-body.ms-s #cmsgs .m{zoom:.85}body.ms-l #cmsgs .m{zoom:1.2}body.ms-xl #cmsgs .m{zoom:1.4}
+body.ms-xs #cmsgs .m{zoom:.72}body.ms-s #cmsgs .m{zoom:.85}body.ms-l #cmsgs .m{zoom:1.2}body.ms-xl #cmsgs .m{zoom:1.4}
 .udiv{align-self:center;flex:none;pointer-events:none;font-size:.75em;color:var(--on-accent);background:var(--ink);border-radius:10px;padding:2px 10px;margin:4px 0}
 #cdown{position:absolute;right:12px;z-index:7;bottom:calc(var(--cfh,60px) + 12px);width:44px;height:44px;padding:0;border-radius:50%;background:rgba(0,10,3,.9);border-color:var(--ink);color:var(--ink);font-size:1.2rem;pointer-events:auto}
 #cdown[hidden]{display:none}
@@ -238,7 +246,7 @@ body.ms-s #cmsgs .m{zoom:.85}body.ms-l #cmsgs .m{zoom:1.2}body.ms-xl #cmsgs .m{z
 <div id="ment" hidden></div>
 <div id="kb" hidden></div>
 <div id="rbar" hidden><span id="rtxt"></span><button id="rclose" type="button" aria-label="Cancel reply">&#10005;</button></div>
-<div class="cform"><button id="attBtn" class="att" type="button" aria-label="Send a photo" title="Send a photo">+</button><input id="attFile" type="file" accept="image/*" multiple hidden><button id="kbSwap" type="button" aria-label="Use the Playlist keyboard" title="Use the Playlist keyboard">&#9000;</button><textarea id="ctext" rows="1" inputmode="none" enterkeyhint="send" maxlength="500" placeholder="Message" autocomplete="off" aria-label="Message"></textarea><button id="gifBtn" type="button">GIF</button>
+<div class="cform"><button id="attBtn" class="att" type="button" aria-label="Send a photo" title="Send a photo">+</button><input id="attFile" type="file" accept="image/*" multiple hidden><button id="kbSwap" type="button" aria-label="Use the Playlist keyboard" title="Use the Playlist keyboard">&#9000;</button><textarea id="ctext" rows="1" inputmode="none" enterkeyhint="send" maxlength="500" placeholder="Message" autocomplete="off" aria-label="Message"></textarea><button id="micBtn" type="button" hidden aria-label="Voice typing" title="Voice typing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.6a6 6 0 0 0 5-5.9z"/></svg></button><button id="gifBtn" type="button">GIF</button>
 <button id="csend" type="button" class="main">Send</button></div>
 <canvas id="trail"></canvas>
 </div>
@@ -275,7 +283,7 @@ body.ms-s #cmsgs .m{zoom:.85}body.ms-l #cmsgs .m{zoom:1.2}body.ms-xl #cmsgs .m{z
 <button id="rename" type="button">Change name</button>
 <button id="kbPref" type="button">Keyboard: Playlist</button>
 <button id="presPref" type="button">Online status: Shown</button>
-<button id="kvPref" type="button">Key vibration: Medium</button>
+<button id="kvPref" type="button">Vibration: Medium</button>
 <button id="ksPref" type="button">Keyboard size: Medium</button>
 <button id="msPref" type="button">Message size: Medium</button>
 <button id="partyBtn" type="button">Start watch party</button>
@@ -1072,7 +1080,7 @@ function kbPress(k){
 }
 const kbEl=$('kb');
 let hapPath='none';
-const buzz=ms=>{try{
+const rawBuzz=ms=>{try{
   const P=window.PlystNative,C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
   const d=Math.min(40,Math.max(20,ms*2));
   if(P&&P.tap&&P.vibrate){if(ms<=12)P.tap();else P.vibrate(d);hapPath='native';return}
@@ -1080,11 +1088,6 @@ const buzz=ms=>{try{
   if(navigator.vibrate){hapPath='web:'+navigator.vibrate(d);return}
   hapPath='none';
 }catch(e){hapPath='error:'+e.message}};
-(()=>{const h=document.querySelector('h1');if(!h)return;let t=null;const x=()=>clearTimeout(t);
-  h.addEventListener('pointerdown',()=>{x();t=setTimeout(()=>{buzz(20);const P=window.PlystNative,C=window.Capacitor;
-    let i='haptics: '+hapPath+'\nPlystNative: '+(P?'yes':'no')+'\nCapacitor: '+(C?'yes':'no')+', Haptics plugin: '+(C&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')?'yes':'no')+'\nnavigator.vibrate: '+(navigator.vibrate?'yes':'no');
-    try{if(P&&P.info)setTimeout(()=>alert(i+'\nnative: '+P.info()),150);else alert(i)}catch(e){alert(i)}},700)});
-  ['pointerup','pointercancel','pointerleave'].forEach(n=>h.addEventListener(n,x));})();
 const KV_LV=['off','light','medium','strong'],KV_NAME={off:'Off',light:'Light',medium:'Medium',strong:'Strong'};
 let kvib='medium';try{const v=localStorage.getItem('keyVib');if(KV_LV.includes(v))kvib=v}catch(e){}
 const vib=d=>{try{
@@ -1093,22 +1096,29 @@ const vib=d=>{try{
   if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){hapPath='capacitor';H.vibrate({duration:d}).catch(()=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(x){}});return}
   if(navigator.vibrate){hapPath='web:'+navigator.vibrate(d);return}
 }catch(e){hapPath='error:'+e.message}};
+/* every non-key buzz follows the Vibration setting, softer than keys: Off none, Light system tap, Medium 15-20ms, Strong 25-30ms */
+const buzz=ms=>{if(kvib==='off')return;if(kvib==='light'){rawBuzz(8);return}const big=ms>=15;vib(kvib==='strong'?(big?30:25):(big?20:15))};
+(()=>{const h=document.querySelector('h1');if(!h)return;let t=null;const x=()=>clearTimeout(t);
+  h.addEventListener('pointerdown',()=>{x();t=setTimeout(()=>{buzz(20);const P=window.PlystNative,C=window.Capacitor;
+    let i='haptics: '+hapPath+'\nPlystNative: '+(P?'yes':'no')+'\nCapacitor: '+(C?'yes':'no')+', Haptics plugin: '+(C&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')?'yes':'no')+'\nnavigator.vibrate: '+(navigator.vibrate?'yes':'no');
+    try{if(P&&P.info)setTimeout(()=>alert(i+'\nnative: '+P.info()),150);else alert(i)}catch(e){alert(i)}},700)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>h.addEventListener(n,x));})();
 /* key presses only: kind 'key' | 'enter' | 'repeat' | 'tick' (space-drag caret) */
 function keyBuzz(kind){
   if(kvib==='off')return;
-  if(kvib==='light'||kind==='tick'){buzz(kind==='enter'?18:kind==='tick'?3:8);return}
+  if(kvib==='light'||kind==='tick'){rawBuzz(kind==='enter'?18:kind==='tick'?3:8);return}
   const d=kvib==='strong'?(kind==='enter'?55:kind==='repeat'?30:45):(kind==='enter'?35:kind==='repeat'?18:25);
   vib(d);
 }
-function kvLabel(){$('kvPref').textContent='Key vibration: '+KV_NAME[kvib]}
+function kvLabel(){$('kvPref').textContent='Vibration: '+KV_NAME[kvib]}
 kvLabel();
-$('kvPref').onclick=()=>{kvib=KV_LV[(KV_LV.indexOf(kvib)+1)%KV_LV.length];try{localStorage.setItem('keyVib',kvib)}catch(e){}kvLabel();setTimeout(()=>keyBuzz('key'),60);chatNote(kvib==='off'?'Keyboard vibration is off.':'Keyboard vibration: '+KV_NAME[kvib]+'.')};
-const KS_LV=['s','m','l','xl'],KS_NAME={s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
+$('kvPref').onclick=()=>{kvib=KV_LV[(KV_LV.indexOf(kvib)+1)%KV_LV.length];try{localStorage.setItem('keyVib',kvib)}catch(e){}kvLabel();setTimeout(()=>keyBuzz('key'),60);chatNote(kvib==='off'?'Vibration is off.':'Vibration: '+KV_NAME[kvib]+'.')};
+const KS_LV=['xs','s','m','l','xl'],KS_NAME={xs:'Extra small',s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
 let ksz='m';try{const v=localStorage.getItem('kbSize');if(KS_LV.includes(v))ksz=v}catch(e){}
 function ksApply(save){KS_LV.forEach(l=>document.body.classList.toggle('kbs-'+l,l!=='m'&&l===ksz));$('ksPref').textContent='Keyboard size: '+KS_NAME[ksz];if(save){try{localStorage.setItem('kbSize',ksz)}catch(e){}}if(typeof setVH==='function')setVH();updDown()}
 ksApply(false);
 $('ksPref').onclick=()=>{ksz=KS_LV[(KS_LV.indexOf(ksz)+1)%KS_LV.length];ksApply(true);chatNote('Keyboard size: '+KS_NAME[ksz]+'.')};
-const MS_LV=['s','m','l','xl'],MS_NAME={s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
+const MS_LV=['xs','s','m','l','xl'],MS_NAME={xs:'Extra small',s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
 let msz='m';try{const v=localStorage.getItem('msgSize');if(MS_LV.includes(v))msz=v}catch(e){}
 function msApply(save){const box=$('cmsgs'),end=box.scrollHeight-box.scrollTop-box.clientHeight<40;MS_LV.forEach(l=>document.body.classList.toggle('ms-'+l,l!=='m'&&l===msz));$('msPref').textContent='Message size: '+MS_NAME[msz];if(save){try{localStorage.setItem('msgSize',msz)}catch(e){}}if(end)box.scrollTop=box.scrollHeight;updDown()}
 msApply(false);
@@ -1155,9 +1165,44 @@ kbEl.addEventListener('pointerdown',e=>{
   kbPress(k);
   if(k==='back'){clearTimeout(kbRep);kbRep=setTimeout(function r(){kbPress('back');keyBuzz('repeat');kbRep=setTimeout(r,70)},400)}
 });
+/* voice typing: native Android recognizer in Plyst 1.3+, Web Speech in Chrome, hidden otherwise */
+const MIC={mode:null,on:false,acc:false,base:'',el:null,rec:null};
+function micMode(){try{const P=window.PlystNative;if(P&&P.canListen&&P.canListen())return 'native'}catch(e){}return window.SpeechRecognition||window.webkitSpeechRecognition?'web':null}
+MIC.mode=micMode();$('micBtn').hidden=!MIC.mode;
+function micUI(on){if(MIC.on===on)return;MIC.on=on;$('micBtn').classList.toggle('on',on);$('micBtn').setAttribute('aria-pressed',on?'true':'false');buzz(14)}
+function micSet(t){const el=MIC.el;if(!el||!MIC.acc)return;let v=MIC.base+t;if(el.maxLength>0)v=v.slice(0,el.maxLength);el.value=v;try{el.setSelectionRange(v.length,v.length)}catch(x){}el.dispatchEvent(new Event('input',{bubbles:true}));keepCaret(el)}
+function micErr(c){const m={permission:'Allow the microphone for Plyst to use voice typing.','no-match':'Didn’t catch that. Tap the mic and try again.','no-speech':'Didn’t hear anything. Tap the mic and try again.',network:'Voice typing needs an internet connection.',unavailable:'Voice typing isn’t available on this phone.',busy:'The microphone is busy. Try again in a moment.'};if(c==='aborted'||c==='client')return;chatNote(m[c]||'Voice typing stopped.')}
+window.plystSpeech=(type,text)=>{if(type==='partial'||type==='final')micSet(text||'');else if(type==='error')micErr(text);else if(type==='end'){MIC.acc=false;micUI(false)}};
+function micStart(){
+  const el=$('ctext');MIC.el=el;const v=el.value;MIC.base=v+(v&&!/\s$/.test(v)?' ':'');MIC.acc=true;sugHide();micUI(true);
+  const lang=navigator.language||'en-US';
+  if(MIC.mode==='native'){try{window.PlystNative.listen(lang)}catch(e){window.plystSpeech('error','unavailable');window.plystSpeech('end','')}return}
+  try{const R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();MIC.rec=R;R.lang=lang;R.interimResults=true;R.continuous=false;R.maxAlternatives=1;
+    R.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;window.plystSpeech(e.results[e.results.length-1].isFinal?'final':'partial',t)};
+    R.onerror=e=>window.plystSpeech('error',e.error==='not-allowed'||e.error==='service-not-allowed'?'permission':e.error);
+    R.onend=()=>{MIC.rec=null;window.plystSpeech('end','')};R.start();
+  }catch(e){window.plystSpeech('error','unavailable');window.plystSpeech('end','')}
+}
+function micStop(cancel){if(cancel)MIC.acc=false;micUI(false);try{if(MIC.mode==='native')window.PlystNative.stopListening();else if(MIC.rec)cancel?MIC.rec.abort():MIC.rec.stop()}catch(e){}}
+$('micBtn').addEventListener('mousedown',e=>e.preventDefault());
+$('micBtn').onclick=()=>{if(MIC.on)micStop(false);else micStart()};
+$('csend').addEventListener('click',()=>{if(MIC.on||MIC.acc)micStop(true)},true);
 /* key-press look: lit + pushed in while held, CSS fades it out on release */
 let kbPr=null;const kbUnpress=()=>{if(kbPr){kbPr.classList.remove('pr');kbPr=null}};
-kbEl.addEventListener('pointerdown',e=>{const b=e.target.closest('.kk');if(!b)return;kbUnpress();b.classList.add('pr');kbPr=b},true);
+kbEl.addEventListener('pointerdown',e=>{const b=e.target.closest('.kk');if(!b)return;kbUnpress();b.classList.add('pr');kbPr=b;kbRipple(b,e)},true);
+/* water ripple from the touch point, clipped to the key; 6 recycled layers so fast taps each get their own */
+const rpPool=[],rpRM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;let rpI=0;
+function kbRipple(b,e){try{
+  if(rpRM&&rpRM.matches||!Element.prototype.animate)return;
+  const kr=kbEl.getBoundingClientRect(),r=b.getBoundingClientRect();
+  let w=rpPool[rpI];if(!w){w=document.createElement('div');w.className='rpw';w.append(document.createElement('i'));rpPool[rpI]=w}
+  rpI=(rpI+1)%6;if(w.parentNode!==kbEl)kbEl.append(w);
+  w.style.cssText='left:'+(r.left-kr.left)+'px;top:'+(r.top-kr.top)+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+getComputedStyle(b).borderRadius;
+  const x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top)),R=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));
+  const c=w.firstChild;c.style.cssText='left:'+(x-R)+'px;top:'+(y-R)+'px;width:'+(2*R)+'px;height:'+(2*R)+'px';
+  if(c._a)c._a.cancel();
+  c._a=c.animate([{transform:'scale(.08)',opacity:1},{transform:'scale(.85)',opacity:.75,offset:.4},{transform:'scale(1.1)',opacity:0}],{duration:460,easing:'cubic-bezier(.2,.6,.3,1)'});
+}catch(x){}}
 ['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,kbUnpress));kbEl.addEventListener('pointerleave',kbUnpress);
 kbEl.addEventListener('pointermove',e=>{
   glMove(e);
