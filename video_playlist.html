@@ -1057,12 +1057,20 @@ function kbPress(k){
   kbAuto();
 }
 const kbEl=$('kb');
+let hapPath='none';
 const buzz=ms=>{try{
-  const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
+  const P=window.PlystNative,C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
   const d=Math.min(40,Math.max(20,ms*2));
-  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){H.vibrate({duration:d}).catch(()=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(x){}});return}
-  if(navigator.vibrate)navigator.vibrate(d);
-}catch(e){}};
+  if(P&&P.tap&&P.vibrate){if(ms<=12)P.tap();else P.vibrate(d);hapPath='native';return}
+  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){hapPath='capacitor';H.vibrate({duration:d}).catch(()=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(x){}});return}
+  if(navigator.vibrate){hapPath='web:'+navigator.vibrate(d);return}
+  hapPath='none';
+}catch(e){hapPath='error:'+e.message}};
+(()=>{const h=document.querySelector('h1');if(!h)return;let t=null;const x=()=>clearTimeout(t);
+  h.addEventListener('pointerdown',()=>{x();t=setTimeout(()=>{buzz(20);const P=window.PlystNative,C=window.Capacitor;
+    let i='haptics: '+hapPath+'\nPlystNative: '+(P?'yes':'no')+'\nCapacitor: '+(C?'yes':'no')+', Haptics plugin: '+(C&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')?'yes':'no')+'\nnavigator.vibrate: '+(navigator.vibrate?'yes':'no');
+    try{if(P&&P.info)setTimeout(()=>alert(i+'\nnative: '+P.info()),150);else alert(i)}catch(e){alert(i)}},700)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>h.addEventListener(n,x));})();
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('kk')&&!b.disabled)buzz(10)},true);
 let spX=null,spDrag=false,spAcc=0;
 function fitBox(el){
