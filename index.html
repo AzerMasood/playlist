@@ -76,6 +76,9 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 .kk:active,.kk.on{background:rgba(25,255,60,.3);color:var(--ink)}
 .kk.w12{flex:1.2 1 0}.kk.w15{flex:1.5 1 0}.kk.w2{flex:2 1 0}.kk.sp{flex:4 1 0;font-size:.85rem;color:var(--muted)}
 .kk.go{border-color:var(--ink);font-weight:800}
+.kk{transition:transform .26s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease-out;will-change:transform}
+.kk.pr{transform:translateY(1px) scale(.93);box-shadow:inset 0 2px 6px rgba(0,0,0,.65),inset 0 0 0 60px rgba(25,255,60,.24),0 0 14px rgba(25,255,60,.55);transition-duration:0s}
+@media (prefers-reduced-motion:reduce){.kk{transition:none;will-change:auto}.kk.pr{transform:none}}
 #cnote{flex:none;padding:0 12px 4px;font-size:.8rem;color:var(--ink);text-shadow:0 0 6px #000;pointer-events:none}
 #cnote:empty{display:none}
 .m{max-width:85%;padding:5px 9px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(25,255,60,.15);text-shadow:0 1px 3px rgba(0,0,0,.9);align-self:flex-start;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
@@ -153,6 +156,13 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 .stage:has(#chat:not([hidden])) .empty{display:none}
 #attFile{display:none!important}
 .cform .att{font-weight:800}
+@media (max-width:700px){
+  #kb{padding-top:14px;position:relative}
+  #kb::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:rgba(25,255,60,.35)}
+  body.kbs-s #kb{gap:6px}body.kbs-s .kr{gap:4px}body.kbs-s .kk{height:42px;font-size:1.15rem;border-radius:9px}body.kbs-s .kk.sp{font-size:.9rem}
+  body.kbs-l #kb{gap:9px}body.kbs-l .kr{gap:6px}body.kbs-l .kk{height:58px;font-size:1.5rem;border-radius:11px}body.kbs-l .kk.sp{font-size:1.1rem}body.kbs-l .kk.w12,body.kbs-l .kk.w15{font-size:1.3rem}
+  body.kbs-xl #kb{gap:10px}body.kbs-xl .kr{gap:6px}body.kbs-xl .kk{height:66px;font-size:1.7rem;border-radius:12px}body.kbs-xl .kk.sp{font-size:1.2rem}body.kbs-xl .kk.w12,body.kbs-xl .kk.w15{font-size:1.3rem}
+}
 @media (max-width:700px){.cform .att{font-size:1.35rem;line-height:1;padding-left:12px;padding-right:12px}}
 #kbSwap{display:none}
 body.kbnative #kbSwap{display:block}
@@ -181,6 +191,7 @@ body.kbnative #kbSwap{display:block}
 .m.del span.mt{font-style:italic;opacity:.65}
 .m .mn{color:#4fc3ff;font-weight:700}
 .m.ment{border-color:#4fc3ff;background:rgba(79,195,255,.12)}
+body.ms-s #cmsgs .m{zoom:.85}body.ms-l #cmsgs .m{zoom:1.2}body.ms-xl #cmsgs .m{zoom:1.4}
 .udiv{align-self:center;flex:none;pointer-events:none;font-size:.75em;color:var(--on-accent);background:var(--ink);border-radius:10px;padding:2px 10px;margin:4px 0}
 #cdown{position:absolute;right:12px;z-index:7;bottom:calc(var(--cfh,60px) + 12px);width:44px;height:44px;padding:0;border-radius:50%;background:rgba(0,10,3,.9);border-color:var(--ink);color:var(--ink);font-size:1.2rem;pointer-events:auto}
 #cdown[hidden]{display:none}
@@ -264,6 +275,9 @@ body.kbnative #kbSwap{display:block}
 <button id="rename" type="button">Change name</button>
 <button id="kbPref" type="button">Keyboard: Playlist</button>
 <button id="presPref" type="button">Online status: Shown</button>
+<button id="kvPref" type="button">Key vibration: Medium</button>
+<button id="ksPref" type="button">Keyboard size: Medium</button>
+<button id="msPref" type="button">Message size: Medium</button>
 <button id="partyBtn" type="button">Start watch party</button>
 <button id="leave" type="button">Leave group</button>
 <button id="clear" type="button">Clear list</button>
@@ -899,7 +913,7 @@ function updDown(){
   const box=$('cmsgs'),far=box.scrollHeight-box.scrollTop-box.clientHeight>200;
   if(!far)downNew=0;
   $('cdown').hidden=!far;$('cdown').querySelector('b').textContent=downNew?String(downNew):'';
-  const cf=document.querySelector('.cform');if(cf)$('chat').style.setProperty('--cfh',(($('chat').getBoundingClientRect().bottom-cf.getBoundingClientRect().top)||60)+'px');
+  const kbv=$('kb'),cf=kbv&&!kbv.hidden&&kbv.offsetHeight?kbv:document.querySelector('.cform');if(cf)$('chat').style.setProperty('--cfh',(($('chat').getBoundingClientRect().bottom-cf.getBoundingClientRect().top)||60)+'px');
 }
 $('cmsgs').addEventListener('scroll',updDown,{passive:true});
 $('cdown').addEventListener('mousedown',e=>e.preventDefault());
@@ -1071,6 +1085,42 @@ const buzz=ms=>{try{
     let i='haptics: '+hapPath+'\nPlystNative: '+(P?'yes':'no')+'\nCapacitor: '+(C?'yes':'no')+', Haptics plugin: '+(C&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')?'yes':'no')+'\nnavigator.vibrate: '+(navigator.vibrate?'yes':'no');
     try{if(P&&P.info)setTimeout(()=>alert(i+'\nnative: '+P.info()),150);else alert(i)}catch(e){alert(i)}},700)});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>h.addEventListener(n,x));})();
+const KV_LV=['off','light','medium','strong'],KV_NAME={off:'Off',light:'Light',medium:'Medium',strong:'Strong'};
+let kvib='medium';try{const v=localStorage.getItem('keyVib');if(KV_LV.includes(v))kvib=v}catch(e){}
+const vib=d=>{try{
+  const P=window.PlystNative,C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
+  if(P&&P.vibrate){P.vibrate(d);hapPath='native';return}
+  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){hapPath='capacitor';H.vibrate({duration:d}).catch(()=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(x){}});return}
+  if(navigator.vibrate){hapPath='web:'+navigator.vibrate(d);return}
+}catch(e){hapPath='error:'+e.message}};
+/* key presses only: kind 'key' | 'enter' | 'repeat' | 'tick' (space-drag caret) */
+function keyBuzz(kind){
+  if(kvib==='off')return;
+  if(kvib==='light'||kind==='tick'){buzz(kind==='enter'?18:kind==='tick'?3:8);return}
+  const d=kvib==='strong'?(kind==='enter'?55:kind==='repeat'?30:45):(kind==='enter'?35:kind==='repeat'?18:25);
+  vib(d);
+}
+function kvLabel(){$('kvPref').textContent='Key vibration: '+KV_NAME[kvib]}
+kvLabel();
+$('kvPref').onclick=()=>{kvib=KV_LV[(KV_LV.indexOf(kvib)+1)%KV_LV.length];try{localStorage.setItem('keyVib',kvib)}catch(e){}kvLabel();setTimeout(()=>keyBuzz('key'),60);chatNote(kvib==='off'?'Keyboard vibration is off.':'Keyboard vibration: '+KV_NAME[kvib]+'.')};
+const KS_LV=['s','m','l','xl'],KS_NAME={s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
+let ksz='m';try{const v=localStorage.getItem('kbSize');if(KS_LV.includes(v))ksz=v}catch(e){}
+function ksApply(save){KS_LV.forEach(l=>document.body.classList.toggle('kbs-'+l,l!=='m'&&l===ksz));$('ksPref').textContent='Keyboard size: '+KS_NAME[ksz];if(save){try{localStorage.setItem('kbSize',ksz)}catch(e){}}if(typeof setVH==='function')setVH();updDown()}
+ksApply(false);
+$('ksPref').onclick=()=>{ksz=KS_LV[(KS_LV.indexOf(ksz)+1)%KS_LV.length];ksApply(true);chatNote('Keyboard size: '+KS_NAME[ksz]+'.')};
+const MS_LV=['s','m','l','xl'],MS_NAME={s:'Small',m:'Medium',l:'Large',xl:'Extra large'};
+let msz='m';try{const v=localStorage.getItem('msgSize');if(MS_LV.includes(v))msz=v}catch(e){}
+function msApply(save){const box=$('cmsgs'),end=box.scrollHeight-box.scrollTop-box.clientHeight<40;MS_LV.forEach(l=>document.body.classList.toggle('ms-'+l,l!=='m'&&l===msz));$('msPref').textContent='Message size: '+MS_NAME[msz];if(save){try{localStorage.setItem('msgSize',msz)}catch(e){}}if(end)box.scrollTop=box.scrollHeight;updDown()}
+msApply(false);
+$('msPref').onclick=()=>{msz=MS_LV[(MS_LV.indexOf(msz)+1)%MS_LV.length];msApply(true);chatNote('Message size: '+MS_NAME[msz]+'.')};
+/* drag the keyboard's top edge (the little bar) up/down to resize it in place */
+kbEl.addEventListener('pointerdown',e=>{
+  if(e.target!==kbEl)return;const f=kbEl.querySelector('.kr');if(!f||e.clientY>f.getBoundingClientRect().top)return;
+  e.preventDefault();let y0=e.clientY;try{kbEl.setPointerCapture(e.pointerId)}catch(x){}
+  const mv=ev=>{const dy=y0-ev.clientY;if(Math.abs(dy)<28)return;const n=Math.max(0,Math.min(KS_LV.length-1,KS_LV.indexOf(ksz)+(dy>0?1:-1)));y0=ev.clientY;if(KS_LV[n]!==ksz){ksz=KS_LV[n];ksApply(true);buzz(8)}};
+  const up=()=>{kbEl.removeEventListener('pointermove',mv);kbEl.removeEventListener('pointerup',up);kbEl.removeEventListener('pointercancel',up);chatNote('Keyboard size: '+KS_NAME[ksz]+'.')};
+  kbEl.addEventListener('pointermove',mv);kbEl.addEventListener('pointerup',up);kbEl.addEventListener('pointercancel',up);
+});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('kk')&&!b.disabled)buzz(10)},true);
 let spX=null,spDrag=false,spAcc=0;
 function fitBox(el){
@@ -1099,17 +1149,21 @@ kbEl.addEventListener('pointerdown',e=>{
   const b=e.target.closest('.kk');if(!b)return;
   e.preventDefault();
   const k=b.dataset.k;
-  buzz(k==='enter'?18:8);
+  keyBuzz(k==='enter'?'enter':'key');
   if(k==='space'){spX=e.clientX;spDrag=false;spAcc=0;return}
   if(!kbSym&&/^[a-z]$/.test(k)){glStart(e,k);return}
   kbPress(k);
-  if(k==='back'){clearTimeout(kbRep);kbRep=setTimeout(function r(){kbPress('back');buzz(6);kbRep=setTimeout(r,70)},400)}
+  if(k==='back'){clearTimeout(kbRep);kbRep=setTimeout(function r(){kbPress('back');keyBuzz('repeat');kbRep=setTimeout(r,70)},400)}
 });
+/* key-press look: lit + pushed in while held, CSS fades it out on release */
+let kbPr=null;const kbUnpress=()=>{if(kbPr){kbPr.classList.remove('pr');kbPr=null}};
+kbEl.addEventListener('pointerdown',e=>{const b=e.target.closest('.kk');if(!b)return;kbUnpress();b.classList.add('pr');kbPr=b},true);
+['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,kbUnpress));kbEl.addEventListener('pointerleave',kbUnpress);
 kbEl.addEventListener('pointermove',e=>{
   glMove(e);
   if(spX===null)return;
   spAcc+=e.clientX-spX;spX=e.clientX;
-  if(Math.abs(spAcc)>=12){const n=Math.trunc(spAcc/12);spAcc-=n*12;spDrag=true;kbMoveCaret(n);buzz(3)}
+  if(Math.abs(spAcc)>=12){const n=Math.trunc(spAcc/12);spAcc-=n*12;spDrag=true;kbMoveCaret(n);keyBuzz('tick')}
 });
 function endSpace(typeIt){if(spX===null)return;const dragged=spDrag;spX=null;spDrag=false;spAcc=0;if(typeIt&&!dragged)kbPress('space')}
 kbEl.addEventListener('pointerup',e=>{clearTimeout(kbRep);endSpace(true);if(gl&&e.pointerId===gl.id)glFinish()});
@@ -1233,7 +1287,7 @@ function glFinish(){
   setTimeout(glClear,150);
   if(!g.swiped){kbPress(g.k);return}
   const words=glDecode(g.pts,g.rects);
-  if(words.length){glInsert(words);buzz(12)}
+  if(words.length){glInsert(words);if(kvib!=='off')buzz(12)}
 }
 function glInsert(words){
   const el=kbTarget;if(!el)return;
