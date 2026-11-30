@@ -118,6 +118,57 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 #trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #sharedone{position:fixed;inset:0;z-index:99;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:1.05rem;text-align:center}
 #sharedone small{color:var(--muted);font-size:.75rem}
+
+/* ===== Plyst update 2026-11-30: phone fit, bigger text/keyboard, keyboard choice, photos ===== */
+@media (max-width:700px){
+  main{padding:0}
+  #deck{width:100%;height:calc(var(--vh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+  .stage{border-radius:0}
+  #bar{gap:6px;margin:0;padding:6px 6px 2px}
+  #bar button{font-size:1rem;padding:12px 2px;border-radius:12px}
+  .now{font-size:.9rem;margin:0;padding:0 8px 4px}
+  .empty{font-size:1.15rem}
+  #cmsgs{font-size:1.05rem;gap:8px;padding:10px 10px 6px}
+  .m{padding:7px 12px;border-radius:16px}
+  .m b{font-size:.78rem}
+  .rq{font-size:.85rem}
+  .rxc{font-size:.9rem;padding:2px 8px}
+  .gifmsg{width:220px}
+  .cform{gap:6px;padding:6px 6px 8px}
+  .cform input,.cform textarea{font-size:1.05rem;padding:11px 12px;border-radius:14px}
+  .cform button{font-size:1rem;padding:11px 14px;border-radius:14px}
+  #kb{gap:8px;padding:4px 4px 6px}
+  .kr{gap:5px}
+  .kk{height:50px;font-size:1.35rem;border-radius:10px}
+  .kk.sp{font-size:1rem}
+  .sg{font-size:1rem;padding:6px 14px}
+  #rbar{font-size:.9rem}
+  #nameRow{padding:0 6px}
+  #nameRow input{font-size:1rem;padding:10px 12px}
+  #nameRow button{font-size:1rem;padding:10px 16px}
+  #cnote{font-size:.95rem}
+  .gphead input{font-size:1rem}
+  .rpbox button{width:50px;height:50px;font-size:1.6rem}
+}
+.stage:has(#chat:not([hidden])) .empty{display:none}
+#attFile{display:none!important}
+.cform .att{font-weight:800}
+@media (max-width:700px){.cform .att{font-size:1.35rem;line-height:1;padding-left:12px;padding-right:12px}}
+#kbSwap{display:none}
+body.kbnative #kbSwap{display:block}
+.phmsg{display:inline-flex;align-items:center;gap:8px;margin-top:3px;padding:3px 10px 3px 3px;border-radius:12px;background:rgba(25,255,60,.08);border:1px solid rgba(25,255,60,.25);cursor:zoom-in;-webkit-touch-callout:none;max-width:100%}
+.phmsg .pht{flex:none;width:48px;height:48px;border-radius:9px;overflow:hidden;background:rgba(25,255,60,.12)}
+.phmsg img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.phmsg .phl{font-size:.9em;color:var(--ink);white-space:nowrap}
+.phmsg .phl small{display:block;font-size:.78em;color:var(--muted)}
+.phmsg.err{cursor:default}
+.gifchip .phl{font-weight:800;letter-spacing:.04em}
+#pv img{min-width:min(100%,320px)}
+#pv{position:fixed;inset:0;z-index:120;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#pv[hidden]{display:none}
+#pv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#pvX{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;padding:0;font-size:1.4rem;border-radius:50%;background:rgba(0,0,0,.6)}
+#pvMsg{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.95rem;text-shadow:0 0 6px #000;pointer-events:none}
 </style>
 </head>
 <body>
@@ -130,6 +181,7 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 <div class="pane" id="igPane"></div>
 <div class="pane" id="fbPane"></div>
 <div class="pane" id="gifPane"></div>
+<div id="pv" hidden role="dialog" aria-label="Photo"><img id="pvImg" alt="Photo"><button id="pvX" type="button" aria-label="Close photo">&#10005;</button><div id="pvMsg"></div></div>
 <div id="rp" hidden><div class="rpbox" id="rpbox" role="dialog" aria-label="React to message"></div></div>
 <div id="chat" hidden>
 <div id="cmsgs" aria-live="polite"></div>
@@ -142,7 +194,7 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 <div id="sug" hidden></div>
 <div id="kb" hidden></div>
 <div id="rbar" hidden><span id="rtxt"></span><button id="rclose" type="button" aria-label="Cancel reply">&#10005;</button></div>
-<div class="cform"><textarea id="ctext" rows="1" inputmode="none" enterkeyhint="send" maxlength="500" placeholder="Message" autocomplete="off" aria-label="Message"></textarea><button id="gifBtn" type="button">GIF</button>
+<div class="cform"><button id="attBtn" class="att" type="button" aria-label="Send a photo" title="Send a photo">+</button><input id="attFile" type="file" accept="image/*" multiple hidden><button id="kbSwap" type="button" aria-label="Use the Playlist keyboard" title="Use the Playlist keyboard">&#9000;</button><textarea id="ctext" rows="1" inputmode="none" enterkeyhint="send" maxlength="500" placeholder="Message" autocomplete="off" aria-label="Message"></textarea><button id="gifBtn" type="button">GIF</button>
 <button id="csend" type="button" class="main">Send</button></div>
 <canvas id="trail"></canvas>
 </div>
@@ -176,6 +228,7 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 
 <div class="foot">
 <button id="rename" type="button">Change name</button>
+<button id="kbPref" type="button">Keyboard: Playlist</button>
 <button id="leave" type="button">Leave group</button>
 <button id="clear" type="button">Clear list</button>
 </div>
@@ -186,6 +239,7 @@ body.nogroup main>*:not(#join):not(h1){display:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+var kbNative=false;try{kbNative=localStorage.getItem('kbMode')==='phone'}catch(e){}
 let list=[],idx=-1,curKey=null,timer=null,tick=null,localOld=[];
 try{localOld=JSON.parse(localStorage.getItem('playlist.v1')||'[]')}catch(e){}
 const say=t=>{$('msg').textContent=t};
@@ -394,7 +448,7 @@ function jumpTo(key){
 }
 let replyTo=null;
 function setReply(m){
-  replyTo={k:m.key,n:m.n||'Someone',t:m.t?m.t.slice(0,80):'GIF'};
+  replyTo={k:m.key,n:m.n||'Someone',t:m.t?m.t.slice(0,80):(m.p?'📷 Photo':'GIF')};
   $('rtxt').textContent='↩ '+replyTo.n+': '+replyTo.t;
   $('rbar').hidden=false;buzz(14);
   $('ctext').focus({preventScroll:true});
@@ -442,7 +496,7 @@ function startEdit(m,d){
   buzz(22);
   const el=document.createElement('textarea');
   el.rows=1;el.className='medit';el.value=m.t;el.maxLength=500;
-  el.setAttribute('inputmode','none');el.setAttribute('enterkeyhint','done');el.setAttribute('aria-label','Edit message');
+  el.setAttribute('inputmode',kbNative?'text':'none');el.setAttribute('enterkeyhint','done');el.setAttribute('aria-label','Edit message');
   const fit=()=>fitBox(el);
   el.style.width=Math.round(Math.min(Math.max(span.offsetWidth+6,140),$('cmsgs').clientWidth*0.78))+'px';
   editKey=m.key;editEl=el;editOrig=m.t;editAt=Date.now();
@@ -475,7 +529,6 @@ function renderChat(){
   let nextExpiry=Infinity;
   const vis=cmsgs.filter(m=>{
     if(parse(m.t||''))return false;
-    if(m.g){const exp=(m.ts||srvNow())+GIF_LIFE;if(exp<=srvNow())return false;nextExpiry=Math.min(nextExpiry,exp)}
     return true;
   }).slice(-100);
   vis.forEach(m=>{
@@ -490,7 +543,8 @@ function renderChat(){
       d.append(q);
     }
     if(m.t){const x=document.createElement('span');x.textContent=m.t;d.append(x)}
-    if(m.g&&okGif(m.g)){const im=document.createElement('img');im.alt='GIF';im.className='gifmsg';im.onload=()=>{const dist=box.scrollHeight-box.scrollTop-box.clientHeight;if(!editKey&&dist<=im.offsetHeight+60)box.scrollTop=box.scrollHeight};im.src=m.g;d.append(im)}
+    if(m.p&&m.p.k)d.append(photoEl(m,box));
+    if(m.g&&okGif(m.g))d.append(gifEl(m));
     const rx=m.r?Object.keys(m.r).filter(k=>m.r[k]&&Object.keys(m.r[k]).length).sort():[];
     if(rx.length){
       const w=document.createElement('div');w.className='rx';
@@ -592,7 +646,103 @@ function sendGif(url){
   clearReply();
   $('ctext').focus();
 }
-function setVH(){document.documentElement.style.setProperty('--vh',(document.documentElement.clientHeight||window.innerHeight)+'px')}
+/* photos: stored apart from chat in groups/<id>/media/<key>/{th,f}; the chat message only holds {k,w,h} */
+const PH_MAX=1280,PH_BYTES=300*1024,TH_MAX=360,PH_KEY=/^[\w-]{1,40}$/;
+const phCache={};
+function phGet(k,part){
+  const id=k+'/'+part;
+  if(!phCache[id])phCache[id]=db.ref('groups/'+gid+'/media/'+k+'/'+part).once('value').then(s=>{const v=s.val();if(typeof v!=='string'||!/^data:image\/(jpeg|webp|png);base64,/.test(v))throw new Error('missing');return v}).catch(e=>{delete phCache[id];throw e});
+  return phCache[id];
+}
+function photoEl(m,box){
+  /* collapsed chip (small thumbnail + label); tap opens the full photo, like GIFs stay out of the way */
+  const d=document.createElement('div');d.className='phmsg';d.setAttribute('role','button');d.setAttribute('aria-label','Open photo');
+  const t=document.createElement('span');t.className='pht';const im=document.createElement('img');im.alt='';t.append(im);
+  const l=document.createElement('span');l.className='phl';l.innerHTML='📷 Photo<small>Tap to view</small>';
+  d.append(t,l);
+  const bad=()=>{d.classList.add('err');l.innerHTML='📷 Photo<small>Unavailable</small>'};
+  if(!PH_KEY.test(m.p.k)){bad();return d}
+  const load=()=>phGet(m.p.k,'th').then(u=>{im.src=u}).catch(bad);
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();load()}},{root:box,rootMargin:'300px'});io.observe(d)}else load();
+  d.addEventListener('click',()=>setTimeout(()=>{if($('rp').hidden&&!editKey&&!d.classList.contains('err'))openPhoto(m.p.k,im.src)},340));
+  return d;
+}
+function gifStill(u){return u.replace(/(\/[\w-]+)\.gif(\?.*)?$/,'$1_s.gif')}
+function gifEl(m){
+  /* GIFs stay in chat as a collapsed chip (still frame + label); tap plays it full screen */
+  const d=document.createElement('div');d.className='phmsg gifchip';d.setAttribute('role','button');d.setAttribute('aria-label','Play GIF');
+  const t=document.createElement('span');t.className='pht';const im=document.createElement('img');im.alt='';
+  im.onerror=()=>{im.onerror=null;im.src=m.g};im.loading='lazy';im.src=gifStill(m.g);t.append(im);
+  const l=document.createElement('span');l.className='phl';l.innerHTML='GIF<small>Tap to play</small>';
+  d.append(t,l);
+  d.addEventListener('click',()=>setTimeout(()=>{if($('rp').hidden&&!editKey)openGif(m.g)},340));
+  return d;
+}
+function openGif(u){
+  if(!okGif(u))return;
+  const v=$('pv'),img=$('pvImg');img.alt='GIF';$('pvMsg').textContent='Loading…';
+  img.onload=()=>{if(!v.hidden)$('pvMsg').textContent=''};img.onerror=()=>{$('pvMsg').textContent='Couldn’t load the GIF.'};
+  img.src=u;v.hidden=false;
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+function openPhoto(k,thumb){
+  const v=$('pv'),img=$('pvImg');img.onload=img.onerror=null;img.alt='Photo';img.src=thumb||'';$('pvMsg').textContent='Loading…';v.hidden=false;
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  phGet(k,'f').then(u=>{if(!v.hidden){img.src=u;$('pvMsg').textContent=''}}).catch(()=>{$('pvMsg').textContent='Couldn’t load the full photo.'});
+}
+function closePhoto(){$('pv').hidden=true;$('pvImg').removeAttribute('src')}
+$('pvX').onclick=closePhoto;$('pv').addEventListener('click',e=>{if(e.target===$('pv'))closePhoto()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)closePhoto()});
+function phDecode(file){
+  if(window.createImageBitmap)return createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>phImg(file));
+  return phImg(file);
+}
+function phImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};i.src=u})}
+function phToBlob(c,q){return new Promise(ok=>c.toBlob(b=>ok(b),'image/jpeg',q))}
+function phBlobURL(b){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}
+async function phEncode(src,max,limit,q0){
+  const W=src.width,H=src.height;let scale=Math.min(1,max/Math.max(W,H));
+  for(let pass=0;pass<6;pass++){
+    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*scale));c.height=Math.max(1,Math.round(H*scale));
+    const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+    for(const q of [q0,q0-.1,q0-.2,q0-.3]){const b=await phToBlob(c,q);if(b&&b.size<=limit)return{url:await phBlobURL(b),w:c.width,h:c.height,bytes:b.size}}
+    scale*=.8;
+  }
+  throw new Error('too big');
+}
+let phBusy=false;
+async function sendPhotos(files){
+  if(!cref||!gid)return;
+  if(!myName){focusName();return}
+  files=Array.from(files||[]).filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name||'')).slice(0,5);
+  if(!files.length){chatNote('Pick a photo (videos aren’t supported yet).');return}
+  phBusy=true;
+  for(let i=0;i<files.length;i++){
+    chatNote('Sending photo'+(files.length>1?' '+(i+1)+' of '+files.length:'')+'…');
+    try{
+      const bmp=await phDecode(files[i]);
+      const full=await phEncode(bmp,PH_MAX,PH_BYTES,.82);
+      const th=await phEncode(bmp,TH_MAX,40*1024,.7);
+      if(bmp.close)try{bmp.close()}catch(e){}
+      const mref=db.ref('groups/'+gid+'/media').push();
+      await mref.set({th:th.url,f:full.url,c:cid,ts:firebase.database.ServerValue.TIMESTAMP});
+      phCache[mref.key+'/th']=Promise.resolve(th.url);phCache[mref.key+'/f']=Promise.resolve(full.url);
+      stickBottom=true;
+      const o={n:myName,p:{k:mref.key,w:full.w,h:full.h},c:cid,ts:firebase.database.ServerValue.TIMESTAMP};
+      if(replyTo&&i===0)o.rt={k:replyTo.k,n:replyTo.n,t:replyTo.t};
+      await cref.push(o);
+      if(i===0)clearReply();
+      buzz(18);
+    }catch(e){chatNote(e&&e.message==='decode'?'That photo type can’t be opened here. Try a JPG or PNG.':'Could not send the photo ('+((e&&(e.code||e.message))||'error')+').');phBusy=false;return}
+  }
+  chatNote(files.length>1?'Photos sent ✓':'Photo sent ✓');phBusy=false;
+}
+$('attBtn').addEventListener('mousedown',e=>e.preventDefault());
+$('attBtn').onclick=()=>{if(phBusy)return;if(!myName){focusName();return}$('attFile').value='';$('attFile').click()};
+$('attFile').addEventListener('change',e=>sendPhotos(e.target.files));
+
+function setVH(){const vv=window.visualViewport;const h=kbNative&&vv?Math.min(vv.height,document.documentElement.clientHeight||vv.height):(document.documentElement.clientHeight||window.innerHeight);document.documentElement.style.setProperty('--vh',Math.round(h)+'px');if(kbNative&&vv&&vv.offsetTop)window.scrollTo(0,0)}
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(kbNative)setVH()});
 setVH();window.addEventListener('resize',setVH);window.addEventListener('orientationchange',()=>setTimeout(setVH,300));
 
 /* on-screen keyboard */
@@ -609,7 +759,7 @@ function buildKb(){
     kb.append(d);
   });
   const d=document.createElement('div');d.className='kr';
-  d.append(kbKey('hide','⌄','w12'),kbKey('mode',kbSym?'ABC':'123','w15'),kbKey(',',','),kbKey('space','space','sp'),kbKey('.','.'),kbKey('enter','↵','w2 go'));
+  d.append(kbKey('hide','⌄','w12'),kbKey('native','⌨','w12'),kbKey('mode',kbSym?'ABC':'123','w15'),kbKey(',',','),kbKey('space','space','sp'),kbKey('.','.'),kbKey('enter','↵','w2 go'));
   kb.append(d);kbRefresh();
 }
 function kbRefresh(){
@@ -648,6 +798,7 @@ function kbPress(k){
   sugHide();
   if(k==='shift'){kbShift=!kbShift;kbRefresh();return}
   if(k==='mode'){kbSym=!kbSym;buildKb();return}
+  if(k==='native'){setKbMode(true);return}
   if(k==='hide'){$('kb').hidden=true;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();return}
   if(k==='enter'){kbEnter();return}
   if(document.activeElement!==el&&!el.closest('[hidden]'))el.focus({preventScroll:true});
@@ -656,7 +807,12 @@ function kbPress(k){
   kbAuto();
 }
 const kbEl=$('kb');
-const buzz=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+const buzz=ms=>{try{
+  const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
+  if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){H.impact({style:ms>=18?'MEDIUM':'LIGHT'}).catch(()=>{});return}
+  if(navigator.vibrate)navigator.vibrate(Math.max(12,ms));
+}catch(e){}};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('kk')&&!b.disabled)buzz(10)},true);
 let spX=null,spDrag=false,spAcc=0;
 function fitBox(el){
   if(!el||el.tagName!=='TEXTAREA')return;
@@ -860,15 +1016,38 @@ $('rclose').onclick=clearReply;
 kbEl.addEventListener('mousedown',e=>e.preventDefault());
 kbEl.addEventListener('contextmenu',e=>e.preventDefault());
 buildKb();
-function kbBind(el){el.addEventListener('focus',()=>{kbTarget=el;$('kb').hidden=false;kbAuto();window.scrollTo(0,0)})}
+function kbBind(el){el.addEventListener('focus',()=>{kbTarget=el;if(kbNative){$('kb').hidden=true;return}$('kb').hidden=false;kbAuto();window.scrollTo(0,0)})}
+function kbApplyMode(){
+  document.body.classList.toggle('kbnative',kbNative);
+  const im={ctext:'text',cname:'text',gq:'search'};
+  Object.keys(im).forEach(id=>$(id).setAttribute('inputmode',kbNative?im[id]:'none'));
+  if(editEl)editEl.setAttribute('inputmode',kbNative?'text':'none');
+  const vp=document.querySelector('meta[name=viewport]');
+  if(vp)vp.setAttribute('content',vp.getAttribute('content').replace(/interactive-widget=[\w-]+/,'interactive-widget='+(kbNative?'resizes-content':'resizes-visual')));
+  $('kbPref').textContent='Keyboard: '+(kbNative?'Phone':'Playlist');
+  if(kbNative){$('kb').hidden=true;sugHide()}
+  setVH();
+}
+function setKbMode(phone){
+  kbNative=!!phone;try{localStorage.setItem('kbMode',kbNative?'phone':'site')}catch(e){}
+  const a=document.activeElement,typing=a&&/^(TEXTAREA|INPUT)$/.test(a.tagName)&&a.id!=='paste'&&a.id!=='code';
+  kbApplyMode();
+  chatNote(kbNative?'Using your phone keyboard. Tap ⌨ to switch back.':'Using the Playlist keyboard.');
+  if(typing){a.blur();setTimeout(()=>a.focus({preventScroll:true}),30)}
+  else if(chatOpen()&&myName)$('ctext').focus({preventScroll:true});
+}
+$('kbSwap').addEventListener('mousedown',e=>e.preventDefault());
+$('kbSwap').onclick=()=>setKbMode(false);
+$('kbPref').onclick=()=>setKbMode(!kbNative);
 ['ctext','gq','cname'].forEach(id=>kbBind($(id)));
+kbApplyMode();
 
 /* reactions */
 const EMOJIS=['👍','❤️','😂','😮','😢','🔥','👏','🎉','💯','🤯','😍','🤔','👀','🙌','💀','😎','👎','🤣','😭','✅','🚀','🤝','😡','🥳'];
 let rpKey=null,rpAt=0;
 function openReact(key){if(editKey)return;rpKey=key;rpAt=Date.now();buzz(15);$('rp').hidden=false}
 function closeReact(){$('rp').hidden=true;rpKey=null}
-EMOJIS.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label','React '+e);b.onclick=()=>{const k=rpKey;closeReact();if(k)react(k,e)};$('rpbox').append(b)});
+EMOJIS.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label','React '+e);b.onclick=()=>{if(Date.now()-rpAt<350)return;const k=rpKey;closeReact();if(k)react(k,e)};$('rpbox').append(b)});
 $('rp').addEventListener('click',e=>{if(e.target===$('rp')&&Date.now()-rpAt>300)closeReact()});
 ['csend','gifBtn','cok'].forEach(id=>$(id).addEventListener('mousedown',e=>e.preventDefault()));
 $('csend').onclick=sendChat;
@@ -883,7 +1062,7 @@ $('chatBtn').onclick=()=>{
     renderChat();$('cmsgs').scrollTop=$('cmsgs').scrollHeight;markSeen();updateNameRow();
     if(myName)$('ctext').focus();else $('cname').focus();
   }else{
-    $('kb').hidden=true;closeReact();sugHide();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    $('kb').hidden=true;closeReact();closePhoto();sugHide();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     updateNameRow();updateChatBtn();
   }
 };
