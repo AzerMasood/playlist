@@ -342,6 +342,15 @@ body.vmini #vmini{order:-1;flex:none;display:flex;align-items:center;gap:10px;he
 #vmini button[hidden]{display:none}
 #vmini button svg{width:16px;height:16px;display:block;fill:currentColor}
 
+
+/* ===== video window while typing: with a keyboard / emoji / GIF panel open the player shrinks to a 16:9 window at the
+   top (about a third of the screen), the solid chat layer starts right under it. Same iframe, only its box changes.
+   The slim mini bar is only used when there is no room (screens under 600px tall, or nothing left for messages). ===== */
+body.vwin #chat{top:var(--vwh,0px)}
+body.vwin .stage>.pane{bottom:auto;height:var(--vwh,0px);left:var(--vwx,0px);right:var(--vwx,0px)}
+body.vwin .stage{background:var(--bg)}
+body.vwin .stage>.pane.on{border-bottom:1px solid var(--line)}
+
 /* ===== Pinwheel navigation (preview): three screens on a wheel — 1 watch + chat, 2 list + settings, 3 Thumb Timer.
    Turn it with a thumb swipe down the arc on the right edge. Screens rotate about a pivot off the bottom-right;
    only transform/opacity animate. ===== */
@@ -356,7 +365,7 @@ body.vmini #vmini{order:-1;flex:none;display:flex;align-items:center;gap:10px;he
 #scrB>*{max-width:560px;margin-left:auto;margin-right:auto}
 #scrB h1{margin-top:6px}
 body.nogroup #scrB>*:not(#join):not(h1){display:none}
-body.nogroup #pwZone,body.nogroup #pwNav,body.nogroup #pwHub{display:none}
+body.nogroup #pwHub,body.nogroup #pwTut,body.nogroup #pwShield{display:none}
 /* galaxy behind the cards while turning */
 #pwSky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .28s;display:block}
 #wheel.pwmove #pwSky{opacity:1}
@@ -366,22 +375,6 @@ body.nogroup #pwSky{display:none}
 #pwName{position:absolute;left:0;right:0;top:9%;z-index:3;text-align:center;pointer-events:none;opacity:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.7rem;color:color-mix(in srgb,var(--accent) 50%,#fff);text-shadow:0 0 14px rgba(var(--glow),.55),0 1px 3px rgba(0,0,0,.7);letter-spacing:-.01em}
 #pwName small{display:block;font:500 .8rem system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);text-shadow:0 1px 3px rgba(0,0,0,.7);margin-top:6px}
 /* the swipe strip and its arc indicator */
-#pwZone{position:absolute;right:0;width:34px;z-index:8;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#pwZone.off{pointer-events:none}
-#pwNav{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible;transition:opacity .2s}
-#pwNav.off{opacity:0}
-#pwNav .grip{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:.28;transition:opacity .2s,stroke-width .2s}
-#pwNav.hot .grip{opacity:.75;stroke-width:4}
-#pwNav .dot{fill:var(--muted);opacity:.6;transition:opacity .2s}
-#pwNav .dot.on{fill:var(--accent);opacity:1}
-#pwNav .bead{fill:var(--accent);filter:drop-shadow(0 0 4px rgba(var(--glow),.8))}
-#pwNav .tring{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;opacity:0;transition:opacity .3s}
-#pwNav .tring.run{opacity:.9}
-#pwNav .lab{font:600 12px system-ui,sans-serif;fill:var(--ink);opacity:0;transition:opacity .2s;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-#pwNav.hot .lab{opacity:.95}
-#pwNav .lab.on{fill:var(--accent)}
-#pwHint{position:absolute;right:40px;z-index:9;pointer-events:none;font:500 .8rem system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;max-width:200px;opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s}
-#pwHint.show{opacity:1;transform:none}
 /* time's-up banner while you are on another screen */
 #tmAlert{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:130;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,1.3,.4,1);display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 24px rgba(var(--sh),.5)}
 #tmAlert.show{transform:translate(-50%,0)}
@@ -442,10 +435,30 @@ body.nogroup #pwSky{display:none}
 @media (prefers-reduced-motion:reduce){
   #tmClock.done .tdg,#tmGo.run{animation:none}#tmr .tband{transition:none}
   #scrB.pwenter li,#scrB.pwenter h1,#scrB.pwenter #addSec,#scrC.pwenter #tmClock>*{animation:none}
-  #setBtn svg,#bar button,li button,.tchip,#tmGo,#tmAlert,#pwHint{transition:none}
+  #setBtn svg,#bar button,li button,.tchip,#tmGo,#tmAlert{transition:none}
   #wheel.pwmove .scr{box-shadow:none}
   #pwSky{transition:none}
 }
+
+/* invisible sweep zone: only a screen-reader status element remains */
+#pwZone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+/* clear shield over the video part of the zone (the iframe would swallow the sweep) */
+#pwShield{position:absolute;z-index:5;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#pwShield[hidden]{display:none}
+/* gesture tutorial: ghost thumb + hint */
+#pwTut{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .35s}
+#pwTut.show,#pwTut.rest{opacity:1}
+#pwTut.gone{transition:opacity .15s}
+#pwTut .tarc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pwTut .tpath{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;opacity:.55;transition:opacity .4s}
+#pwTut .tglow{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:.5;filter:drop-shadow(0 0 5px rgba(var(--glow),.8))}
+#pwTut .tthumb{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;opacity:0;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.85) 0 22%,rgba(255,255,255,.35) 23% 60%,rgba(255,255,255,.12) 61%);
+  border:2px solid color-mix(in srgb,var(--accent) 70%,#fff);box-shadow:0 0 0 6px rgba(var(--glow),.18),0 4px 14px rgba(0,0,0,.35)}
+#pwTut .ttip{position:absolute;max-width:250px;white-space:nowrap;font:600 .92rem system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:opacity .35s}
+#pwTut .ttip small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:3px}
+#pwTut.rest .ttip,#pwTut.rest .tthumb,#pwTut.rest .tglow{opacity:0}
+#pwTut.rest .tpath{opacity:.2}
 </style>
 </head>
 <body>
@@ -538,10 +551,8 @@ body.nogroup #pwSky{display:none}
 <div id="tmToast" role="status"></div>
 </div>
 </section>
-<svg id="pwNav" aria-hidden="true"></svg>
 <div id="pwName" aria-hidden="true"></div>
-<div id="pwHint" aria-hidden="true">Swipe down along this curve to turn the wheel</div>
-<div id="pwZone" role="slider" aria-label="Turn the wheel: swipe down for the next screen" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" tabindex="-1"></div>
+<div id="pwZone" role="slider" aria-label="Screens: sweep your thumb along a curve low on the right, or press Alt and an arrow key" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" tabindex="-1"></div>
 </div>
 </main>
 <div id="setOv" hidden><div id="setSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
@@ -550,6 +561,7 @@ body.nogroup #pwSky{display:none}
 <button id="rename" type="button">Change name</button>
 <button id="kbPref" type="button">Keyboard: Playlist</button>
 <button id="presPref" type="button">Online status: Shown</button>
+<button id="tutPref" type="button">Gesture tutorial: On</button>
 <div class="sl" id="kvBox"><label for="kvSl">Vibration <output id="kvVal">Medium · 25 ms</output></label><input id="kvSl" type="range" min="0" max="1" step="any" value="0.5" aria-label="Vibration strength"><div class="ends"><span>Off</span><span>System tap</span><span>Strong</span></div></div>
 <div class="sl" id="msBox"><label for="msSl">Message size <output id="msVal">100%</output></label><input id="msSl" type="range" min="0.72" max="1.4" step="any" value="1" aria-label="Message size"><div class="msprev" aria-hidden="true"><div class="pvb"><b>Sam · 8:02 PM</b><span>See you at 8? 🎬</span></div><div class="pvb mine"><span>On my way!</span></div></div></div>
 <div class="sl" id="ksBox"><label for="ksSl">Keyboard size <output id="ksVal">Medium · 50 px</output></label><input id="ksSl" type="range" min="36" max="66" step="any" value="50" aria-label="Keyboard size"><div class="kbprev" aria-hidden="true"><span class="kk">Q</span><span class="kk">W</span><span class="kk">E</span><span class="kk">R</span><span class="kk">T</span><span class="kk">Y</span></div></div>
@@ -1998,13 +2010,26 @@ new MutationObserver(()=>{if(kbEl.hidden){if(kbEl.classList.contains('emo'))emoC
     const can=v.p==='yt'&&!!ytOK();pp.hidden=!can;
     if(can){const on=ytPlaying();pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Pause':'Play')}
   };
+  let noRoom=false;
   const sync=()=>{
     const open=!$('chat').hidden&&(B.classList.contains('kbup')||$('chat').classList.contains('gifopen'));
     if(B.classList.contains('kbsolid')!==open)B.classList.toggle('kbsolid',open);
-    const mini=open&&!!cur();
+    if(!open)noRoom=false;
+    const has=open&&!!cur(),lv=document.documentElement.clientHeight||window.innerHeight,st=$('stage').getBoundingClientRect();
+    const short=lv<600||noRoom,win=has&&!short,mini=has&&short;
+    if(win){let h=Math.round(Math.min(st.width*9/16,lv*.34)),w=Math.min(st.width,Math.round(h*16/9));
+      const sv=B.style;if(sv.getPropertyValue('--vwh')!==h+'px')sv.setProperty('--vwh',h+'px');const x=Math.max(0,Math.round((st.width-w)/2))+'px';if(sv.getPropertyValue('--vwx')!==x)sv.setProperty('--vwx',x)}
+    if(B.classList.contains('vwin')!==win){B.classList.toggle('vwin',win);
+      requestAnimationFrame(()=>{if(typeof cdPos==='function')cdPos();const m=$('cmsgs');
+        const gp=$('gp'),gifs=$('chat').classList.contains('gifopen')&&gp&&!gp.hidden;
+        if(B.classList.contains('vwin')&&(gifs?gp.clientHeight<160:m&&m.clientHeight<80)){noRoom=true;sync();return}   /* no space left for messages: fall back to the slim bar */
+        if(m&&m.scrollHeight-m.scrollTop-m.clientHeight<260)m.scrollTop=m.scrollHeight})}
     if(B.classList.contains('vmini')!==mini){B.classList.toggle('vmini',mini);requestAnimationFrame(()=>{if(typeof cdPos==='function')cdPos()})}
     if(mini)vmUpd();
   };
+  window.addEventListener('resize',()=>{if(B.classList.contains('kbsolid'))sync()});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(B.classList.contains('kbsolid'))requestAnimationFrame(sync)}).observe($('kb'));
+  window.vwState=()=>({win:B.classList.contains('vwin'),mini:B.classList.contains('vmini'),h:B.style.getPropertyValue('--vwh')});
   new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class']});
   new MutationObserver(sync).observe($('chat'),{attributes:true,attributeFilter:['class','hidden']});
   new MutationObserver(sync).observe($('stage'),{attributes:true,attributeFilter:['data-p']});
@@ -2026,13 +2051,13 @@ new MutationObserver(()=>{if(kbEl.hidden){if(kbEl.classList.contains('emo'))emoC
    nearest screen. Phone Back from screen 2 or 3 returns to screen 1. */
 (()=>{
 const $i=id=>document.getElementById(id);
-const WH=$i('wheel'),SCR=[$i('scrA'),$i('scrB'),$i('scrC')],zone=$i('pwZone'),nav=$i('pwNav'),nameEl=$i('pwName'),hint=$i('pwHint');
-const NM=[['Watch & chat','Screen 1'],['List & settings','Screen 2'],['Thumb Timer','Screen 3']],SHORT=['Watch','List','Timer'];
+const WH=$i('wheel'),SCR=[$i('scrA'),$i('scrB'),$i('scrC')],zone=$i('pwZone'),nameEl=$i('pwName');
+const NM=[['Watch & chat','Screen 1'],['List & settings','Screen 2'],['Thumb Timer','Screen 3']];
 const SVGNS='http://www.w3.org/2000/svg';
 const RMq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const RM=()=>!!(RMq&&RMq.matches)||window.__pwRM===true;
 /* tunables (window.__pwK can override in tests) */
-const K=Object.assign({span:120,vpx:.05,vpy:.025,smid:.36,L:.24},window.__pwK||{});
+const K=Object.assign({span:120,vpx:.05,vpy:.025,smid:.36,L:.19},window.__pwK||{});
 let pos=0,vel=0,target=0,raf=0,lastT=0,drag=null,G=null,cur=0,pushed=false,moving=false,enterT=null;
 const mod=(n,m)=>((n%m)+m)%m,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const B=document.body;
@@ -2145,40 +2170,26 @@ window.pinGalaxyClock=t=>SKY.clock(t);window.pinGalaxy=x=>x==='sample'?SKY.sampl
 
 function geo(){
   const w=WH.clientWidth||1,h=WH.clientHeight||1,S=Math.max(200,Math.min(w*.92,h*.52,380));
-  const P={x:w+1.9*S,y:h-.95*S};                     /* thumb pivot: off to the right, below the strip */
-  const yT=h-1.62*S,yB=h-1.06*S;                      /* strip runs from here ... down to here (above the timer dial) */
-  const R=Math.hypot(P.x-(w-6),P.y-yT);
-  const aT=Math.atan2(P.x-(w-6),P.y-yT),aB=Math.atan2(Math.sqrt(Math.max(0,R*R-(P.y-yB)**2)),P.y-yB);
+  const P={x:w+16,y:h+16};                            /* thumb pivot: just off the bottom-right corner, like the Thumb Timer dial */
   const V={x:w*(1+K.vpx),y:h*(1+K.vpy)};             /* wheel hub at rest: just off the bottom-right corner */
   const C={x:w*.5,y:h*.5};                            /* hub mid-turn: the middle of the screen */
   const pt=(a,r)=>({x:P.x-r*Math.sin(a),y:P.y-r*Math.cos(a)});
-  return {w,h,S,P,R,aT,aB,V,C,pt,L:Math.max(150,K.L*h)};
+  const tL=()=>{const t=$i('tmr');return !!(t&&t.classList.contains('left'))};
+  /* where a sweep may start: low on the right (bottom 35%, right 40%, minus the phone's back-gesture edge);
+     on the Timer screen, a ring just outside the dial so the dial keeps its own swipes */
+  const ring=i=>i===2&&!tL();
+  const inZone=(x,y,i)=>{if(x>w-EDGE)return false;
+    if(ring(i)){const r=Math.hypot(P.x-x,P.y-y);return r>S+6&&r<S+120&&y>h*.36}
+    return x>=w*.6&&y>=h*.65};
+  /* the sweep the tutorial traces, a flat thumb arc around the pivot */
+  const arc=i=>{const r=ring(i)?S+52:Math.min(w*.63,h*.3),xr=w-EDGE-8,xl=ring(i)?w*.3:w*.6+8;
+    return{r,a0:Math.asin(clamp((P.x-xr)/r,0,1)),a1:Math.asin(clamp((P.x-xl)/r,0,1))}};
+  return {w,h,S,P,V,C,pt,inZone,arc,ring,L:Math.max(140,K.L*h)};
 }
 function arcPath(g,r,a0,a1,n){let d='';for(let k=0;k<=n;k++){const p=g.pt(a0+(a1-a0)*k/n,r);d+=(k?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)}return d}
-const DOTF=[.1,.5,.9];
+const EDGE=24;
 let navEls=null;
-function buildNav(){
-  G=geo();const g=G;
-  nav.setAttribute('viewBox','0 0 '+g.w+' '+g.h);
-  /* hit band around the arc (clip-path keeps taps outside the curve going to the page) */
-  const rIn=g.R-30,rOut=g.R+30,a0=g.aT-.03,a1=g.aB+.02;
-  const top=Math.max(0,Math.min(g.pt(a0,rOut).y,g.pt(a0,rIn).y)-4),bot=Math.max(g.pt(a1,rOut).y,g.pt(a1,rIn).y)+4;
-  const left=Math.min(g.pt(a1,rOut).x,g.pt(a0,rOut).x)-4;
-  zone.style.top=top+'px';zone.style.height=(bot-top)+'px';zone.style.width=(g.w-left)+'px';
-  const poly=[];for(let k=0;k<=10;k++){const p=g.pt(a0+(a1-a0)*k/10,rOut);poly.push((p.x-left).toFixed(1)+'px '+(p.y-top).toFixed(1)+'px')}
-  for(let k=10;k>=0;k--){const p=g.pt(a0+(a1-a0)*k/10,rIn);poly.push(Math.min(g.w-left+40,p.x-left).toFixed(1)+'px '+(p.y-top).toFixed(1)+'px')}
-  zone.style.clipPath='polygon('+poly.join(',')+')';zone._o={left,top};
-  hint.style.top=(g.pt((g.aT+g.aB)/2,g.R).y-20)+'px';
-  let s='<path class="grip" d="'+arcPath(g,g.R,g.aT,g.aB,16)+'"/>';
-  DOTF.forEach((f,i)=>{const p=g.pt(g.aT+(g.aB-g.aT)*f,g.R);
-    s+='<circle class="tring" data-i="'+i+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="8.5" transform="rotate(-90 '+p.x.toFixed(1)+' '+p.y.toFixed(1)+')" pathLength="100" stroke-dasharray="0 100"/>'+
-      '<circle class="dot" data-i="'+i+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.6"/>'+
-      '<text class="lab" data-i="'+i+'" x="'+(p.x-16).toFixed(1)+'" y="'+(p.y+4).toFixed(1)+'" text-anchor="end">'+SHORT[i]+'</text>'});
-  s+='<circle class="bead" r="5.5" cx="0" cy="0"/>';
-  nav.innerHTML=s;
-  navEls={dots:[...nav.querySelectorAll('.dot')],labs:[...nav.querySelectorAll('.lab')],bead:nav.querySelector('.bead'),ring:nav.querySelector('.tring[data-i="2"]')};
-  paint();
-}
+function buildNav(){G=geo();placeShield();paint();if(tut.el&&tut.el.classList.contains('show'))tutShow(true)}
 function off(i){let o=mod(i-pos+1.5,3)-1.5;return o}
 function paint(){
   const g=G||geo(),rm=RM();
@@ -2203,11 +2214,6 @@ function paint(){
   if(nameEl._d!==dest){nameEl._d=dest;nameEl.innerHTML=NM[dest][0]+'<small>'+NM[dest][1]+' of 3</small>'}
   nameEl.style.opacity=rm?'0':String(clamp(e*1.5-.3,0,1).toFixed(3));
   nameEl.style.transform='translateY('+((1-e)*-14).toFixed(1)+'px)';
-  if(navEls){const near=mod(Math.round(pos),3);
-    navEls.dots.forEach((d,i)=>{if(d.classList.contains('on')!==(i===near))d.classList.toggle('on',i===near)});
-    navEls.labs.forEach((d,i)=>{if(d.classList.contains('on')!==(i===near))d.classList.toggle('on',i===near)});
-    const q=mod(pos,3),f=q<=2?DOTF[0]+(DOTF[2]-DOTF[0])*q/2:DOTF[2]-(DOTF[2]-DOTF[0])*(q-2);
-    const p=g.pt(g.aT+(g.aB-g.aT)*f,g.R);navEls.bead.setAttribute('cx',p.x.toFixed(1));navEls.bead.setAttribute('cy',p.y.toFixed(1));}
 }
 function setMoving(on){if(moving===on)return;moving=on;WH.classList.toggle('pwmove',on);if(on){SCR.forEach(s=>s.inert=true);SKY.angle(-pos*K.span*Math.PI/180);SKY.start()}else SKY.stopSoon()}
 function loop(t){
@@ -2246,13 +2252,13 @@ function go(i,o){o=o||{};i=mod(i|0,3);
   animateTo(pos+d);
 }
 window.pinGo=go;window.pinScreen=()=>cur;window.pinMoving=()=>moving||!!(drag&&drag.state==='drag');window.pinPos=()=>pos;
-window.pinArc=f=>{const g=G||geo(),r=WH.getBoundingClientRect(),p=g.pt(g.aT+(g.aB-g.aT)*f,g.R);return{x:r.left+p.x,y:r.top+p.y}};
+window.pinArc=(f,i)=>{const g=G||geo(),A=g.arc(i==null?cur:i),r=WH.getBoundingClientRect(),p=g.pt(A.a0+(A.a1-A.a0)*f,A.r);return{x:r.left+p.x,y:r.top+p.y}};
 window.pinSet=p=>{pos=p;target=Math.ceil(p-1e-6);setMoving(Math.abs(p-Math.round(p))>1e-4);paint()};   /* tests: freeze a mid-turn frame */
-/* when the strip is live */
+/* when the gesture is live */
 function textUp(){const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||/^(range|file|button|checkbox)$/.test(a.type))return false;
   const vv=window.visualViewport;return !vv||vv.height<window.innerHeight*.86||a.closest('#chat')}
 function zoneActive(){
-  if(B.classList.contains('nogroup')||B.classList.contains('kbup')||B.classList.contains('kbsolid'))return false;
+  if(B.classList.contains('nogroup')||B.classList.contains('kbup')||B.classList.contains('kbsolid')||B.classList.contains('vwin'))return false;
   for(const id of ['setOv','pv','rp','acts'])if($i(id)&&!$i(id).hidden)return false;
   if($i('kb')&&!$i('kb').hidden)return false;
   if($i('chat')&&$i('chat').classList.contains('gifopen'))return false;
@@ -2260,66 +2266,123 @@ function zoneActive(){
   if(textUp())return false;
   return true;
 }
-function updZone(){const on=zoneActive()||!!drag;if(zone.classList.contains('off')===on){zone.classList.toggle('off',!on);nav.classList.toggle('off',!on)}}
+/* the video swallows touches, so a clear shield covers the part of the zone that sits over the player
+   (YouTube's own control row stays uncovered). A tap on it plays / pauses, a sweep turns the wheel. */
+const STG=$i('stage'),shield=document.createElement('div');shield.id='pwShield';shield.setAttribute('aria-hidden','true');
+if(STG)STG.append(shield);
+function placeShield(){
+  if(!STG)return;const g=G||geo(),w=WH.getBoundingClientRect(),s=STG.getBoundingClientRect();
+  const on=cur===0&&!moving&&!!STG.dataset.p&&zoneActive()&&s.height>0;
+  let ok=false;
+  if(on){const zl=w.left+g.w*.6,zr=w.left+g.w-EDGE,zt=w.top+g.h*.65,ctl=STG.dataset.p==='yt'?52:0;
+    const l=Math.max(zl,s.left),r=Math.min(zr,s.right),t=Math.max(zt,s.top),b=Math.min(w.top+g.h,s.bottom-ctl);
+    if(r-l>20&&b-t>20){ok=true;shield.style.left=(l-s.left)+'px';shield.style.top=(t-s.top)+'px';shield.style.width=(r-l)+'px';shield.style.height=(b-t)+'px'}}
+  if(shield.hidden===ok)shield.hidden=!ok;
+}
+if(STG)new MutationObserver(placeShield).observe(STG,{attributes:true,attributeFilter:['data-p','style','class']});
+function shieldTap(){try{if(STG.dataset.p==='yt'&&typeof ytPlayer!=='undefined'&&ytPlayer){const st=ytPlayer.getPlayerState();if(st===1||st===3)ytPlayer.pauseVideo();else ytPlayer.playVideo()}}catch(e){}}
+function updZone(){placeShield();zone.setAttribute('aria-disabled',zoneActive()?'false':'true');if(!zoneActive())tutHide(true)}
 ['setOv','pv','rp','acts','kb','chat','nameRow','tmr'].forEach(id=>{const e=$i(id);if(e)new MutationObserver(updZone).observe(e,{attributes:true,attributeFilter:['hidden','class']})});
 new MutationObserver(()=>{updZone();nogroupSync()}).observe(B,{attributes:true,attributeFilter:['class']});
 document.addEventListener('focusin',()=>setTimeout(updZone,30));document.addEventListener('focusout',()=>setTimeout(updZone,80));
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(updZone,60));
 let ng=null;function nogroupSync(){const n=B.classList.contains('nogroup');if(n===ng)return;ng=n;go(n?1:0,{instant:true,quiet:true})}
-/* gesture */
-const ang=(e,g)=>{const r=WH.getBoundingClientRect();return Math.atan2(g.P.x-(e.clientX-r.left),g.P.y-(e.clientY-r.top))};
-const rad=(e,g)=>{const r=WH.getBoundingClientRect();return Math.hypot(g.P.x-(e.clientX-r.left),g.P.y-(e.clientY-r.top))};
-zone.addEventListener('pointerdown',e=>{
-  if(drag||!zoneActive()||(e.pointerType==='mouse'&&e.button!==0))return;
-  G=geo();try{zone.setPointerCapture(e.pointerId)}catch(x){}
-  if(raf){cancelAnimationFrame(raf);raf=0}
-  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,t0:performance.now(),la:ang(e,G),start:pos,prog:0,v:0,lt:performance.now(),state:'pend',tick:false};
-  nav.classList.add('hot');e.preventDefault();
-});
-zone.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  if(drag.state==='pend'){const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)<9)return;
-    if(Math.abs(dx)>Math.abs(dy)*1.4){drag.state='x';return}  /* sideways: leave it to the phone's back gesture */
-    drag.state='drag';drag.la=ang(e,G);drag.t0e=e.timeStamp;setMoving(true);hint.classList.remove('show')}
+/* gesture: an invisible thumb-arc sweep, low on the right. Down / left along the arc = next screen, back up = previous.
+   It only takes over once the finger is clearly moving ALONG the arc, so taps, scrolls, message swipes,
+   keyboard typing and the timer dial keep working. */
+const NOSTART='.m,input,textarea,select,label,a,#kb,#gp,#acts,#rp,#pv,#setOv,#nameRow,.medit,#lpop,#tmDial,#tmGo,#tmLayer,#tmAlert,#vmini,#sug,#ment,.sl';
+const loc=t=>{const r=WH.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}};
+const ang=(p,g)=>Math.atan2(g.P.x-p.x,g.P.y-p.y),rad=(p,g)=>Math.hypot(g.P.x-p.x,g.P.y-p.y);
+let swallowTo=0;
+const findT=(e,id)=>{for(const t of e.changedTouches)if(t.identifier===id)return t;return null};
+function gStart(e){
+  if(drag){if(e.touches.length>1)gEnd(e,true);return}
+  if(e.touches.length!==1||!zoneActive()||moving)return;
+  const t=e.touches[0],tg=e.target;G=geo();const p=loc(t);
+  if(!G.inZone(p.x,p.y,cur))return;
+  if(tg!==shield&&(!WH.contains(tg)||(tg.id!=='ctext'&&tg.closest&&tg.closest(NOSTART))))return;   /* the chat box only focuses on a tap, so a sweep may start on it */
+  drag={id:t.identifier,sx:p.x,sy:p.y,t0:e.timeStamp||performance.now(),start:pos,prog:0,v:0,state:'pend',tick:false,sh:tg===shield};
+}
+function gMove(e){
+  if(!drag)return;const t=findT(e,drag.id);if(!t)return;const p=loc(t);
+  if(drag.state==='pend'){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)<10)return;
+    const ux=(drag.sx-G.P.x),uy=(drag.sy-G.P.y),ul=Math.hypot(ux,uy)||1,rd=(dx*ux+dy*uy)/ul,tn=(dx*uy-dy*ux)/ul;
+    if(Math.abs(tn)<Math.abs(rd)*1.25||Math.abs(dx)<Math.abs(dy)*.9){drag.state='no';return}   /* radial or mostly-vertical moves (scrolls) are not ours: the sweep is a flat, mostly sideways arc */
+    if(raf){cancelAnimationFrame(raf);raf=0}
+    drag.state='drag';drag.la=ang(p,G);drag.t0e=e.timeStamp;setMoving(true);tutHide(true)}
   if(drag.state!=='drag')return;
-  const a=ang(e,G);let da=a-drag.la;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;drag.la=a;
-  const dp=da*rad(e,G)/G.L,now=e.timeStamp||performance.now();
+  if(e.cancelable)e.preventDefault();
+  const a=ang(p,G);let da=a-drag.la;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;drag.la=a;
+  const dp=da*rad(p,G)/G.L,now=e.timeStamp||performance.now();
   drag.prog+=dp;const sm=drag.sm||(drag.sm=[{t:drag.t0e||now,p:0}]);sm.push({t:now,p:drag.prog});while(sm.length>2&&now-sm[1].t>110)sm.shift();
   drag.v=(drag.prog-sm[0].p)/Math.max(16,now-sm[0].t)*1000;   /* screens per second, over the last ~100 ms (event timestamps, so jank doesn't skew it) */
-  const p=drag.prog,rp=Math.abs(p)<=1?p:Math.sign(p)*(1+(Math.abs(p)-1)*.25);
-  if(!drag.tick&&Math.abs(p)>.32){drag.tick=true;if(typeof rawBuzz==='function')rawBuzz(8)}
-  if(drag.tick&&Math.abs(p)<.28)drag.tick=false;
-  pos=drag.start+rp;vel=drag.v;paint();e.preventDefault();
-});
-function endDrag(e,cancel){
-  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;setTimeout(()=>nav.classList.remove('hot'),350);
-  if(d.state==='pend'&&!cancel&&performance.now()-d.t0<450){tapThrough(e.clientX,e.clientY);updZone();return}
+  const q=drag.prog,rp=Math.abs(q)<=1?q:Math.sign(q)*(1+(Math.abs(q)-1)*.25);
+  if(!drag.tick&&Math.abs(q)>.32){drag.tick=true;if(typeof rawBuzz==='function')rawBuzz(8)}
+  if(drag.tick&&Math.abs(q)<.28)drag.tick=false;
+  pos=drag.start+rp;vel=drag.v;paint();
+}
+function gEnd(e,cancel){
+  if(!drag)return;if(!cancel&&!findT(e,drag.id))return;const d=drag;drag=null;
+  if(d.state==='pend'&&d.sh&&!cancel&&(e.timeStamp||performance.now())-d.t0<450){shieldTap();return}
   if(d.state!=='drag'){updZone();return}
+  swallowTo=performance.now()+500;
   const base=Math.round(d.start),proj=pos+clamp(d.v,-6,6)*.16;window.pinLastRelease={v:d.v,pos,start:d.start,n:d.sm?d.sm.length:0};
   let t=Math.round(cancel?d.start:proj);t=clamp(t,base-1,base+1);
   if(!cancel&&t===base&&Math.abs(pos-d.start)>.32)t=base+Math.sign(pos-d.start);
+  if(t!==base)tutGot();
   vel=d.v;animateTo(t);updZone();
 }
-zone.addEventListener('pointerup',e=>endDrag(e,false));zone.addEventListener('pointercancel',e=>endDrag(e,true));
-zone.addEventListener('lostpointercapture',e=>{if(drag&&drag.id===e.pointerId)endDrag(e,drag.state!=='drag')});
-function tapThrough(x,y){
-  const r=WH.getBoundingClientRect(),g=G||geo();
-  for(let i=0;i<3;i++){const p=g.pt(g.aT+(g.aB-g.aT)*DOTF[i],g.R);if(Math.hypot(x-r.left-p.x,y-r.top-p.y)<16){go(i);return}}
-  zone.style.visibility='hidden';const el=document.elementFromPoint(x,y);zone.style.visibility='';
-  if(!el||el.tagName==='IFRAME')return;
-  const t=el.closest&&el.closest('input,textarea');if(t){t.focus();return}
-  if(typeof el.click==='function')el.click();
+document.addEventListener('touchstart',gStart,{capture:true,passive:true});
+WH.addEventListener('touchmove',gMove,{capture:true,passive:false});
+document.addEventListener('touchend',e=>gEnd(e,false),true);document.addEventListener('touchcancel',e=>gEnd(e,true),true);
+document.addEventListener('click',e=>{if(performance.now()<swallowTo){swallowTo=0;e.stopPropagation();e.preventDefault()}},true);
+window.pinZone=()=>{const g=G||geo(),r=WH.getBoundingClientRect();return{active:zoneActive(),ring:g.ring(cur),S:g.S,P:{x:r.left+g.P.x,y:r.top+g.P.y},box:{left:r.left+g.w*.6,right:r.left+g.w-EDGE,top:r.top+g.h*.65,bottom:r.top+g.h},shield:shield.hidden?null:shield.getBoundingClientRect().toJSON(),visible:[...document.querySelectorAll('#pwNav,#pwHint')].length}};
+window.pinInZone=(x,y,i)=>{const g=G||geo(),r=WH.getBoundingClientRect();return g.inZone(x-r.left,y-r.top,i==null?cur:i)};
+/* ---- gesture tutorial: a ghost thumb traces the sweep with a hint, on first launch and each time you land on a screen,
+   until the sweep has worked 3 times. Settings > Gesture tutorial turns it off (or back on, which starts it over). */
+const tut={on:true,n:0,el:null,anims:[],T:0};
+try{tut.on=localStorage.getItem('pwTut')!=='0';tut.n=+localStorage.getItem('pwTutN')||0}catch(e){}
+const tutSave=()=>{try{localStorage.setItem('pwTut',tut.on?'1':'0');localStorage.setItem('pwTutN',String(tut.n))}catch(e){}};
+const tutWanted=()=>tut.on&&tut.n<3&&zoneActive()&&!moving&&!drag;
+function tutBuild(){if(tut.el)return tut.el;const d=document.createElement('div');d.id='pwTut';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg class="tarc"><path class="tpath"/><path class="tglow" pathLength="1"/></svg><div class="tthumb"></div><div class="ttip">Sweep your thumb to turn<small>Gesture tutorial · turn off in Settings</small></div>';
+  WH.append(d);return tut.el=d}
+function tutHide(now){clearTimeout(tut.T);if(!tut.el)return;tut.anims.forEach(a=>{try{a.cancel()}catch(e){}});tut.anims=[];
+  tut.el.classList.remove('show','rest');if(now)tut.el.classList.add('gone');}
+function tutShow(force){
+  if(!force&&!tutWanted())return;const d=tutBuild(),g=G||geo(),A=g.arc(cur);tutHide();d.classList.remove('gone');
+  const sv=d.querySelector('svg'),path=arcPath(g,A.r,A.a0,A.a1,24);sv.setAttribute('viewBox','0 0 '+g.w+' '+g.h);
+  d.querySelector('.tpath').setAttribute('d',path);const gl=d.querySelector('.tglow');gl.setAttribute('d',path);
+  const th=d.querySelector('.tthumb'),tip=d.querySelector('.ttip'),mid=g.pt((A.a0+A.a1)/2,A.r);
+  tip.style.right=(g.w-mid.x+18)+'px';tip.style.bottom=(g.h-mid.y+44)+'px';
+  if(g.ring(cur)){tip.style.right='16px';tip.style.bottom=(g.h-g.pt(A.a0,A.r).y+34)+'px'}
+  d.classList.add('show');
+  const kf=[];for(let k=0;k<=16;k++){const f=k/16,e=f<.5?2*f*f:1-Math.pow(2-2*f,2)/2,p=g.pt(A.a0+(A.a1-A.a0)*e,A.r);
+    kf.push({transform:'translate('+(p.x-23).toFixed(1)+'px,'+(p.y-23).toFixed(1)+'px) rotate('+(-28-e*30).toFixed(1)+'deg)',offset:f*.8+.1,opacity:f<.06||f>.94?.0:1})}
+  kf.unshift(Object.assign({},kf[0],{offset:0,opacity:0}));kf.push(Object.assign({},kf[kf.length-1],{offset:1,opacity:0}));
+  if(RM()){th.style.transform=kf[9].transform;th.style.opacity='1'}
+  else if(th.animate){tut.anims.push(th.animate(kf,{duration:1700,iterations:3,easing:'linear'}));
+    tut.anims.push(gl.animate([{strokeDashoffset:1},{strokeDashoffset:1,offset:.1,easing:'ease-in-out'},{strokeDashoffset:0,offset:.9},{strokeDashoffset:0}],{duration:1700,iterations:3}))}
+  /* after the demo, a faint trace of the arc stays as a subtle hint */
+  tut.T=setTimeout(()=>{if(tut.el)tut.el.classList.replace('show','rest')},RM()?3200:5100);
 }
+function tutGot(){if(!tut.on||tut.n>=3)return;tut.n++;tutSave();tutHide(true)}
+window.addEventListener('pinwheel',()=>setTimeout(()=>tutShow(),420));
+window.pinTutorial=o=>{if(o&&'on' in o){tut.on=!!o.on;if(tut.on)tut.n=0;tutSave();prefLbl();if(!tut.on)tutHide(true)}
+  if(o&&o.show)tutShow(o.force);return{on:tut.on,n:tut.n,showing:!!(tut.el&&tut.el.classList.contains('show')),rest:!!(tut.el&&tut.el.classList.contains('rest'))}};
+const tp=$i('tutPref');function prefLbl(){if(tp)tp.textContent='Gesture tutorial: '+(tut.on?'On':'Off')}
+if(tp){prefLbl();tp.onclick=()=>{window.pinTutorial({on:!tut.on});if(typeof buzz==='function')buzz(10)}}
+/* coming back from Settings with the tutorial just switched on shows it straight away */
+if($i('setOv'))new MutationObserver(()=>{if($i('setOv').hidden)setTimeout(()=>tutShow(),350)}).observe($i('setOv'),{attributes:true,attributeFilter:['hidden']});
 /* keyboard: Alt+arrows turn the wheel */
 window.addEventListener('keydown',e=>{if(!e.altKey||!zoneActive())return;if(e.key==='ArrowDown'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowUp'){go(cur-1);e.preventDefault()}});
-/* timer ring on the Timer dot */
-window.pinTimerRing=f=>{if(!navEls||!navEls.ring)return;const on=f!=null;navEls.ring.classList.toggle('run',on);if(on)navEls.ring.setAttribute('stroke-dasharray',(clamp(f,0,1)*100).toFixed(1)+' 100')};
+window.pinTimerRing=()=>{};   /* the old Timer dot ring went with the visible strip */
 let rT=0;const relayout=()=>{clearTimeout(rT);rT=setTimeout(()=>{buildNav();if(window.tmLayout)tmLayout()},60)};
 window.addEventListener('resize',relayout);if(window.ResizeObserver)new ResizeObserver(relayout).observe(WH);
 if(RMq&&RMq.addEventListener)RMq.addEventListener('change',()=>paint());
 buildNav();nogroupSync();settle.quiet=true;settle();settle.quiet=false;updZone();
-/* one-time hint so the strip is discoverable */
-try{if(!localStorage.getItem('pwHintSeen')&&!B.classList.contains('nogroup')){setTimeout(()=>{if(cur===0&&zoneActive()){hint.classList.add('show');nav.classList.add('hot');setTimeout(()=>{hint.classList.remove('show');nav.classList.remove('hot')},3600)}},1800);localStorage.setItem('pwHintSeen','1')}}catch(e){}
+/* first launch: show the tutorial once things have settled */
+setTimeout(()=>tutShow(),1500);
 })();
 
 /* ===== Thumb Timer, ported from github.com/AzerMasood/thumb-timer (same dial, styles, haptics, alarm and layout
