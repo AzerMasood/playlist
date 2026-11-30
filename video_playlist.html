@@ -555,6 +555,19 @@ $('prev').onclick=()=>{if(!list.length)return say('Add a video first.');playAt(M
 $('play').onclick=()=>{if(!list.length)return say('Add a video first.');playAt(idx<0?0:idx)};
 
 $('clear').onclick=()=>{if(list.length&&confirm('Remove every video from the playlist for EVERYONE in the group?')){stopAll();idx=-1;curKey=null;ref.remove();say('Playlist cleared.')}};
+/* APK 1.4+: mirror the group session to the Android shell so "Share -> Plyst" can add links without opening the app.
+   Older APKs / browsers have no PlystNative.saveSession: then this does nothing. Sends only the group id (the passcode hash
+   already kept in localStorage), the chat name and the current theme colours for the share card. Never the passcode. */
+function plystSession(){
+  try{
+    const P=window.PlystNative;if(!P||typeof P.saveSession!=='function')return;
+    let g='',n='';try{g=localStorage.getItem('groupId')||'';n=(localStorage.getItem('chatName')||'').trim()}catch(e){}
+    const cs=getComputedStyle(document.documentElement),v=k=>(cs.getPropertyValue(k)||'').trim();
+    const th={bg:v('--bg'),card:v('--card'),ink:v('--ink'),muted:v('--muted'),line:v('--line'),accent:v('--accent'),onAccent:v('--on-accent'),err:v('--err')};
+    const j=JSON.stringify({v:1,gid:/^[0-9a-f]{64}$/.test(g)?g:'',name:n.slice(0,40),theme:th});
+    if(j===plystSession.last)return;plystSession.last=j;P.saveSession(j);
+  }catch(e){}
+}
 function importShare(){
   const q=new URLSearchParams(location.search);
   const t=['url','text','add','title'].map(k=>q.get(k)).filter(Boolean).join(' ');
@@ -783,7 +796,7 @@ function focusName(){updateNameRow();$('cname').placeholder='Type your name firs
 function commitName(){
   const v=$('cname').value.trim();
   if(!v){$('cname').focus();return}
-  myName=v;try{localStorage.setItem('chatName',v)}catch(e){}
+  myName=v;try{localStorage.setItem('chatName',v)}catch(e){}plystSession();
   presWrite();rcptMark('d');
   updateNameRow();$('ctext').focus();
 }
@@ -1560,14 +1573,14 @@ $('chatBtn').onclick=()=>{
   }
 };
 $('rename').onclick=()=>{
-  try{localStorage.removeItem('chatName')}catch(e){}
+  try{localStorage.removeItem('chatName')}catch(e){}plystSession();
   myName='';$('cname').value='';
   $('chat').hidden=false;$('gp').hidden=true;$('chat').classList.remove('gifopen');
   renderChat();updateNameRow();updateChatBtn();
   $('deck').scrollIntoView({behavior:'smooth'});$('cname').focus();
 };
 function connect(id){
-  gid=id;document.body.classList.remove('nogroup');
+  gid=id;document.body.classList.remove('nogroup');plystSession();
   ref=db.ref('groups/'+id+'/videos');startChat(id);startSocial(id);partyListen(id);
   const tag='Group ID '+id.slice(0,4);
   $('grp').textContent=tag+' · connecting…';
@@ -1587,7 +1600,7 @@ $('joinBtn').onclick=async()=>{
   await ensureAuth();connect(id);
 };
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
-$('leave').onclick=()=>{if(confirm('Leave the group on this phone? You can rejoin with the passcode.')){try{localStorage.removeItem('groupId')}catch(e){}location.reload()}};
+$('leave').onclick=()=>{if(confirm('Leave the group on this phone? You can rejoin with the passcode.')){try{localStorage.removeItem('groupId')}catch(e){}plystSession();location.reload()}};
 function start(){
   let id=null;try{id=localStorage.getItem('groupId')}catch(e){}
   if(id)ensureAuth().then(()=>connect(id));else{document.body.classList.add('nogroup');const d=$('sharedone');if(d)d.remove()}
@@ -1630,7 +1643,7 @@ const MT_THEMES=[["8008","#333a45","#f44c7f","#f44c7f","#939eae","#2e343d","#e9e
     if(t){const v=vars(t);for(const k in v)R.style.setProperty(k,v[k])}
     $('thMeta').setAttribute('content',t?vars(t)['--bg']:'#050805');
     $('thBtn').textContent='Theme: '+(t?nice(n):'Original');
-    try{localStorage.setItem('theme',n)}catch(e){}
+    try{localStorage.setItem('theme',n)}catch(e){}plystSession();
     document.querySelectorAll('#thList button').forEach(b=>{const on=b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
   const sw=c=>'<span class="sw" style="background:'+c[0]+'">'+c.slice(1).map(x=>'<i style="background:'+x+'"></i>').join('')+'</span>';
   const all=[['original','#050805','#19ff3c','#19ff3c','#14b32c','#031a06','#19ff3c','#ff6b6b']].concat(MT_THEMES);
