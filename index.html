@@ -329,6 +329,71 @@ main,#deck,.add,#grp,#msg{min-width:0;max-width:100%}
 #cmToast[hidden]{display:none}
 #cmToast b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){#cmSheet,#cmToast,#list .cmat{animation:none}#list li{transition:none}}
+/* ===== AI (Gemini via Firebase AI Logic) + voice commands ===== */
+.aib{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px 1px 4px;-webkit-overflow-scrolling:touch}
+.aib::-webkit-scrollbar{display:none}
+.aib[hidden]{display:none}
+.aic{flex:none;height:30px;padding:0 11px;border-radius:999px;font:600 .78rem/28px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.aic b{font-weight:700;opacity:.6;margin-left:4px}
+.aic.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.aic.on b{opacity:.75}
+.aic.ai{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.aic.ai::before{content:'✦ '}
+.aic.busy{opacity:.6;pointer-events:none}
+.aic.busy::before{content:'';display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;vertical-align:-1px;animation:aiSpin .8s linear infinite}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+#list.aisort li{order:var(--o,0)}
+#list li.aihide{display:none}
+.th>.aitg{position:absolute;right:4px;bottom:4px;z-index:1;height:15px;padding:0 5px;border-radius:5px;font:700 .58rem/15px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.25);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th>.aisp{position:absolute;left:4px;top:4px;z-index:2;width:20px;height:20px;border-radius:50%;font:700 11px/20px system-ui,sans-serif;text-align:center;color:var(--bg);background:var(--accent);box-shadow:0 0 8px rgba(var(--glow),.75);cursor:pointer}
+#aiSug{margin:-2px 0 12px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:var(--card);padding:8px}
+#aiSug[hidden]{display:none}
+.aish{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);padding:0 2px 6px}
+.aish b{color:var(--accent);font-size:.85rem;flex:1}
+.aish button{min-width:34px;min-height:30px;padding:0}
+.aisr{display:flex;gap:9px;align-items:center;padding:5px 2px}
+.aisr+.aisr{border-top:1px solid var(--line)}
+.aisr .th{width:72px;height:40px}
+.aisr .tt{flex:1;min-width:0;font-size:.8rem;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.aisr .tt i{display:block;font-style:normal;color:var(--muted);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aisr button{flex:none;min-height:32px;padding:0 12px}
+.aisr button.done{opacity:.55}
+.aiemp{font-size:.8rem;color:var(--muted);padding:6px 2px}
+#aiSum{flex:none;margin:8px 2px 0;font-size:.84rem;line-height:1.4}
+#aiSum:empty{display:none}
+#aiSum .aisb{width:100%;min-height:36px;border-radius:10px;color:var(--accent);border:1px dashed color-mix(in srgb,var(--accent) 60%,var(--line));background:transparent;font-weight:600}
+#aiSum .aisb::before{content:'✦ '}
+#aiSum .aisb:disabled{opacity:.5}
+#aiSum .aisc{border-radius:12px;padding:8px 10px;background:color-mix(in srgb,var(--accent) 9%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+#aiSum .aisc>div:first-child{display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+#aiSum .aisc>div:first-child span{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)}
+#aiSum .aiload{color:var(--muted);font-style:italic}
+#aiSum .aiload::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:aiDots 1.2s steps(4) infinite}
+@keyframes aiDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#cmsgs .m.ai{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+#cmsgs .m.ai>b:first-child::before{content:'✦ ';color:var(--accent)}
+#cmsgs .m.ai>b:first-child::after{content:'AI';margin-left:6px;padding:0 5px;border-radius:4px;font-size:.62rem;line-height:1.4;vertical-align:1px;color:var(--bg);background:var(--accent)}
+#cmsgs .m.aiwait{opacity:.75;font-style:italic}
+.nowrow{position:relative;flex:none;min-height:28px;display:flex;flex-direction:column;justify-content:center}
+body.kbup .nowrow{display:none}
+.vcb{flex:none;width:44px;height:44px;padding:0;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.vcb svg{width:21px;height:21px}
+.vcb[hidden]{display:none}
+.vcb.on{color:var(--bg);background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 0 rgba(var(--glow),.6);animation:vcPulse 1.3s ease-out infinite}
+@keyframes vcPulse{to{box-shadow:0 0 0 12px rgba(var(--glow),0)}}
+#vcBtnW{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%}
+#vcBtnW svg{width:16px;height:16px}
+h1 #vcBtnL{margin-left:auto}
+h1 #vcBtnL:not([hidden])+#setBtn{margin-left:0}
+#vcHud{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;max-width:min(88vw,380px);display:flex;align-items:center;gap:9px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--sheet);color:var(--ink);border:1px solid var(--accent);box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 14px rgba(var(--glow),.35);font-size:.86rem;animation:vcIn .2s ease}
+#vcHud[hidden]{display:none}
+#vcHud i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--bg)}
+#vcHud i svg{width:13px;height:13px}
+#vcHud.listen i{animation:vcPulse 1.1s ease-out infinite}
+#vcHud span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vcHud span em{font-style:normal;color:var(--muted)}
+@keyframes vcIn{from{opacity:0;transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion:reduce){.vcb.on,#vcHud.listen i,#aiSum .aiload::after,.aic.busy::before{animation:none}#vcHud{animation:none}}
 
 /* ===== sliders ===== */
 .sl{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
@@ -570,12 +635,12 @@ body.nogroup #pwSky{display:none}
 <button id="chatBtn" type="button">Chat</button>
 <button id="toList" type="button">List</button>
 </div>
-<div class="now" id="now" aria-live="polite"></div>
+<div class="nowrow"><div class="now" id="now" aria-live="polite"></div><button id="vcBtnW" class="vcb" type="button" hidden aria-pressed="false" aria-label="Voice command" title="Voice command"></button></div>
 <div id="pty" hidden><span id="ptyTxt"></span><button id="ptyJoin" type="button">Join</button><button id="ptyLeave" type="button">Leave</button></div>
 </div>
 </section>
 <section class="scr" id="scrB" aria-label="List and settings">
-<h1><span id="ttl">Our playlist</span><button id="setBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="setOv"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.2 0 .5-.2.5-.4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></h1>
+<h1><span id="ttl">Our playlist</span><button id="vcBtnL" class="vcb" type="button" hidden aria-pressed="false" aria-label="Voice command" title="Voice command"></button><button id="setBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="setOv"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.2 0 .5-.2.5-.4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></h1>
 <div id="join">
 <p><b>Join your group</b></p>
 <p class="small">Type your group passcode (8 or more characters). Everyone who uses the same passcode shares one playlist.</p>
@@ -588,6 +653,8 @@ body.nogroup #pwSky{display:none}
 <button id="addBtn" type="button">Add</button>
 </div>
 <div id="msg" aria-live="polite"></div>
+<div id="aiBar" class="aib" hidden role="toolbar" aria-label="AI tags and suggestions"></div>
+<div id="aiSug" hidden aria-live="polite"></div>
 
 <ul id="list"></ul>
 
@@ -622,13 +689,13 @@ body.nogroup #pwSky{display:none}
 </main>
 <div id="cmOv" hidden><div id="cmSheet" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
 <div class="cmhead"><div id="cmThumb"></div><div class="cmht"><b id="cmTitle">Comments</b><span id="cmSub"></span></div><button id="cmX" type="button" aria-label="Close comments">&#10005;</button></div>
-<div id="cmList" aria-live="polite"></div>
+<div id="aiSum" aria-live="polite"></div><div id="cmList" aria-live="polite"></div>
 <div id="cmNote" aria-live="polite"></div>
 <div id="cmMent" hidden></div>
 <div class="cmform"><textarea id="cmText" rows="1" maxlength="500" placeholder="Comment… type @ to tag" aria-label="Comment" enterkeyhint="send"></textarea><button id="cmSend" type="button">Send</button></div>
 <div id="cmKb"></div>
 </div></div>
-<div id="cmToast" role="status" hidden></div>
+<div id="cmToast" role="status" hidden></div><div id="vcHud" role="status" aria-live="polite" hidden></div>
 <div id="setOv" hidden><div id="setSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
 <div class="sethead"><b id="setTitle">Settings</b><button id="setX" type="button" aria-label="Close settings">&#10005;</button></div>
 <div class="foot">
@@ -744,9 +811,10 @@ function render(){
       li.append(n);
     }
     const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Remove');
-    x.onclick=()=>{if(i===idx){stopAll();idx=-1;curKey=null}ref.child(v.key).remove().then(()=>cmDrop(v.key)).catch(()=>{})};
-    li.append(x);cmRowGestures(li,v,i);cmDecor(li,v.key);ul.append(li);
+    x.onclick=()=>{if(i===idx){stopAll();idx=-1;curKey=null}ref.child(v.key).remove().then(()=>{cmDrop(v.key);aiDrop(v.key)}).catch(()=>{})};
+    li.append(x);cmRowGestures(li,v,i);cmDecor(li,v.key);aiDecor(li,v);ul.append(li);
   });
+  aiAfterRender();
 }
 
 /* players */
@@ -833,7 +901,7 @@ $('next').onclick=()=>{if(!list.length)return say('Add a video first.');next()};
 $('prev').onclick=()=>{if(!list.length)return say('Add a video first.');playAt(Math.max(0,idx-1))};
 $('play').onclick=()=>{if(!list.length)return say('Add a video first.');playAt(idx<0?0:idx)};
 
-$('clear').onclick=()=>{if(list.length&&confirm('Remove every video from the playlist for EVERYONE in the group?')){stopAll();idx=-1;curKey=null;ref.remove().then(()=>{if(gid)db.ref('groups/'+gid+'/comments').remove().catch(()=>{})}).catch(()=>{});say('Playlist cleared.')}};
+$('clear').onclick=()=>{if(list.length&&confirm('Remove every video from the playlist for EVERYONE in the group?')){stopAll();idx=-1;curKey=null;ref.remove().then(()=>{if(gid){db.ref('groups/'+gid+'/comments').remove().catch(()=>{});aiDropAll()}}).catch(()=>{});say('Playlist cleared.')}};
 /* APK 1.4+: mirror the group session to the Android shell so "Share -> Plyst" can add links without opening the app.
    Older APKs / browsers have no PlystNative.saveSession: then this does nothing. Sends only the group id (the passcode hash
    already kept in localStorage), the chat name and the current theme colours for the share card. Never the passcode. */
@@ -875,8 +943,8 @@ function addShared(text){
   ref.push(o).then(()=>shareDone('Added to the queue ✓')).catch(e=>{const d=$('sharedone');if(d)d.remove();say('Could not add it ('+(e.code||'error')+').')});
 }
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-const FB={apiKey:"AIzaSyAA5xdmfQxlETev8DsNtxpRu3Dyyn9ZAv4",authDomain:"our-playlist-afbcb.firebaseapp.com",databaseURL:"https://our-playlist-afbcb-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"our-playlist-afbcb",storageBucket:"our-playlist-afbcb.firebasestorage.app",messagingSenderId:"110112975157",appId:"1:110112975157:web:5b341e9824e81f5eacc47c"};
-firebase.initializeApp(FB);
+const FBCFG={apiKey:"AIzaSyAA5xdmfQxlETev8DsNtxpRu3Dyyn9ZAv4",authDomain:"our-playlist-afbcb.firebaseapp.com",databaseURL:"https://our-playlist-afbcb-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"our-playlist-afbcb",storageBucket:"our-playlist-afbcb.firebasestorage.app",messagingSenderId:"110112975157",appId:"1:110112975157:web:5b341e9824e81f5eacc47c"};
+firebase.initializeApp(FBCFG);
 const db=firebase.database();
 let ref=null,gid='',pending=null,firstSnap=true;
 async function hashCode(c){
@@ -1020,8 +1088,8 @@ function renderChat(){
     return true;
   }).slice(-100);
   vis.forEach(m=>{
-    const mine=isMine(m);
-    const d=document.createElement('div');d.className='m'+(mine?' me':'');d.dataset.k=m.key;
+    const mine=isMine(m)&&!aiIsMsg(m);
+    const d=document.createElement('div');d.className='m'+(mine?' me':'')+(aiIsMsg(m)?' ai':'');d.dataset.k=m.key;
     const b=document.createElement('b');const t=m.ts?new Date(m.ts):null;
     b.textContent=(m.n||'Someone')+(t?' · '+t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'');
     if(m.e&&!m.del){const e=document.createElement('i');e.className='ed';e.textContent=' · edited';b.append(e)}
@@ -1035,7 +1103,7 @@ function renderChat(){
       q.addEventListener('click',e=>{e.stopPropagation();jumpTo(m.rt.k)});
       d.append(q);
     }
-    if(m.t){const x=document.createElement('span');x.className='mt';fillMentions(x,m.t);d.append(x)}
+    if(m.t){const x=document.createElement('span');x.className='mt';fillMentions(x,aiIsMsg(m)?m.t.replace(/^✦ /,''):m.t);d.append(x)}
     if(m.p&&m.p.k)d.append(photoEl(m,box));
     if(m.g&&okGif(m.g))d.append(gifEl(m));
     const rx=m.r?Object.keys(m.r).filter(k=>m.r[k]&&Object.keys(m.r[k]).length).sort():[];
@@ -1056,7 +1124,7 @@ function renderChat(){
   });
   if(atEnd||stickBottom){box.scrollTop=box.scrollHeight;stickBottom=false;downNew=0}
   else{box.scrollTop=prev;const L=cmsgs.length?cmsgs[cmsgs.length-1]:null;if(L&&L.key!==lastRendered&&!isMine(L))downNew++}
-  lastRendered=cmsgs.length?cmsgs[cmsgs.length-1].key:'';updDown();
+  lastRendered=cmsgs.length?cmsgs[cmsgs.length-1].key:'';updDown();aiWaitShow();
   clearTimeout(gifT);
   if(nextExpiry<Infinity)gifT=setTimeout(renderChat,Math.max(50,nextExpiry-srvNow()+50));
 }
@@ -1096,7 +1164,7 @@ function sendChat(){
   stickBottom=true;
   const o={n:myName,t:text,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP};
   if(replyTo)o.rt={k:replyTo.k,n:replyTo.n,t:replyTo.t};
-  sendMsg(o);
+  sendMsg(o);aiMaybeReply(text);
   clearReply();learnWords(text);typingStop();
   $('ctext').value='';fitBox($('ctext'));kbAuto();
 }
@@ -1269,7 +1337,7 @@ function rcptMark(kind){
 }
 /* @mentions */
 const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function knownNames(){const n=new Set();cmsgs.forEach(m=>{if(m.n)n.add(m.n)});Object.values(pres).forEach(p=>{if(p&&p.n)n.add(p.n)});Object.values(rcpts).forEach(p=>{if(p&&p.n)n.add(p.n)});n.delete(myName);return Array.from(n).filter(x=>x.length<=20)}
+function knownNames(){const n=new Set();cmsgs.forEach(m=>{if(m.n)n.add(m.n)});Object.values(pres).forEach(p=>{if(p&&p.n)n.add(p.n)});Object.values(rcpts).forEach(p=>{if(p&&p.n)n.add(p.n)});n.delete(myName);n.delete(AI_NAME);return Array.from(n).filter(x=>x.length<=20)}
 function mentionsMe(t){return !!myName&&new RegExp('(^|\\s)@'+escRe(myName)+'(?![\\w])','i').test(t)}
 function fillMentions(el,t){
   try{if(!emoColor)t=t.replace(/\uFE0F/g,'')}catch(e){}/* mono emoji: drop the colour selector for display only */
@@ -1279,7 +1347,7 @@ function fillMentions(el,t){
 function mentionSuggest(){
   const el=$('ctext'),p=el.selectionStart==null?el.value.length:el.selectionStart,mm=el.value.slice(0,p).match(/(^|\s)@([\w.\-]{0,20})$/);
   const box=$('ment');if(!mm){box.hidden=true;return}
-  const q=mm[2].toLowerCase(),c=knownNames().filter(n=>n.toLowerCase().startsWith(q)).slice(0,6);
+  const q=mm[2].toLowerCase(),c=['AI'].concat(knownNames()).filter(n=>n.toLowerCase().startsWith(q)).slice(0,6);
   if(!c.length){box.hidden=true;return}
   box.textContent='';
   c.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent='@'+n;
@@ -1318,7 +1386,7 @@ function presWrite(){
   else{presRef.onDisconnect().update({on:false,last:TSV()}).catch(()=>{});presRef.set({n,on:true,last:TSV()}).catch(()=>{})}
 }
 function startSocial(id){
-  startComments(id);presRef=db.ref('groups/'+id+'/presence/'+cid);
+  startComments(id);startAI(id);presRef=db.ref('groups/'+id+'/presence/'+cid);
   db.ref('groups/'+id+'/typing/'+cid).onDisconnect().remove().catch(()=>{});
   db.ref('.info/connected').on('value',s=>{if(s.val())presWrite()});
   db.ref('groups/'+id+'/presence').on('value',s=>{pres=s.val()||{};renderHead()});
@@ -1825,6 +1893,331 @@ $('kbSwap').addEventListener('mousedown',e=>e.preventDefault());
 $('kbSwap').onclick=()=>setKbMode(!kbNative);
 $('kbPref').onclick=()=>setKbMode(!kbNative);
 ['ctext','gq','cname'].forEach(id=>kbBind($(id)));
+/* ===== Plyst AI: Gemini through Firebase AI Logic (Gemini Developer API, free Spark tier). No API key in this file:
+   requests go through Firebase (firebasevertexai.googleapis.com) using the public Firebase config + App Check.
+   Everything degrades quietly when AI Logic is not switched on yet. ===== */
+var AI_MODEL='gemini-3.5-flash-lite';        /* free tier ("billing not required"), fast, high-volume */
+var AI_SDK='https://www.gstatic.com/firebasejs/13.4.0/';
+var AI_APPCHECK_KEY='6Lf7rDouAAAAAAP29OLLeWSFLTq9Z4xTekiy12Ig';   /* reCAPTCHA Enterprise (Fraud Defense) site key – public, domain-locked to azermasood.github.io */
+var AI_TAGS=['Music','Funny','News','Sports','Gaming','Learn','Food','Tech','Movies','Pets','Other'];
+var AI={model:null,loading:null,state:'unknown',busy:{},sum:{},tag:{},meta:{},filter:'all',sort:false,autoAt:0,ref:null};
+var AI_NAME='Plyst AI';
+function aiLS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function aiLSset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* --- client-side quota guard: protects the free daily/minute limits shared by the whole project --- */
+var AI_LIM={perMin:8,perDay:60};
+function aiAllow(){
+  const now=Date.now(),a=aiLS('aiCalls',[]).filter(t=>now-t<864e5);
+  if(a.filter(t=>now-t<6e4).length>=AI_LIM.perMin)return 'AI is catching its breath. Try again in a minute.';
+  if(a.length>=AI_LIM.perDay)return 'That’s today’s AI limit on this phone (keeps Plyst free). Back tomorrow.';
+  a.push(now);aiLSset('aiCalls',a);return '';
+}
+window.aiCalls=()=>aiLS('aiCalls',[]).length;
+/* load reCAPTCHA Enterprise ourselves so a blocked/failed script is a handled error, not an uncaught one inside the App Check SDK */
+function aiRecaptcha(){
+  const has=()=>!!(window.grecaptcha&&window.grecaptcha.enterprise&&(window.grecaptcha.enterprise.ready||window.grecaptcha.enterprise.render));
+  if(has())return Promise.resolve();
+  return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://www.google.com/recaptcha/enterprise.js?render=explicit';sc.async=true;
+    sc.onload=()=>has()?ok():no(new Error('reCAPTCHA unavailable'));sc.onerror=()=>no(new Error('reCAPTCHA unavailable'));document.head.appendChild(sc)});
+}
+async function aiLoad(){
+  if(AI.model)return AI.model;
+  if(!AI.loading)AI.loading=(async()=>{
+    const [A,G]=await Promise.all([import(AI_SDK+'firebase-app.js'),import(AI_SDK+'firebase-ai.js')]);
+    const app=A.initializeApp(FBCFG,'plyst-ai');
+    /* App Check only on this separate 'plyst-ai' app: the existing compat app (Realtime Database + Auth) never sees it.
+       No auto-refresh: a token (TTL 7 days) is fetched only when an AI call needs one and is reused from IndexedDB,
+       so each phone costs ~1 reCAPTCHA assessment a week (free cap 10k/month). */
+    if(AI_APPCHECK_KEY){await aiRecaptcha();const C=await import(AI_SDK+'firebase-app-check.js');C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(AI_APPCHECK_KEY),isTokenAutoRefreshEnabled:false})}
+    const ai=G.getAI(app,{backend:new G.GoogleAIBackend()});
+    AI.model=G.getGenerativeModel(ai,{model:AI_MODEL,generationConfig:{temperature:.6,maxOutputTokens:700}});
+    return AI.model;
+  })().catch(e=>{AI.loading=null;throw e});
+  return AI.loading;
+}
+function aiWhy(e){
+  const st=e&&e.customErrorData&&e.customErrorData.status,c=e&&e.code||'',m=String(e&&e.message||'');
+  if(st===401||/App ?Check token/i.test(m))return 'check';
+  if(c==='api-not-enabled'||st===403||/not been used|disabled|App ?Check|PERMISSION_DENIED|API_KEY|unauthori/i.test(m))return 'off';
+  if(st===429||/quota|RESOURCE_EXHAUSTED|rate/i.test(m))return 'quota';
+  if(!navigator.onLine||c==='fetch-error'&&!st||/Failed to fetch|NetworkError|import/i.test(m))return 'net';
+  return 'err';
+}
+var AI_MSG={check:'AI couldn’t verify this browser. Try again in a bit.',off:'AI isn’t switched on for Plyst yet.',quota:'Free AI limit reached for now. Try again later.',net:'AI needs an internet connection.',err:'AI couldn’t answer that one. Try again.',limit:''};
+/* one call: parts = string | [parts]; returns text (or parsed JSON when json:true) */
+async function aiAsk(parts,o={}){
+  if(AI.state==='off'&&Date.now()-(AI.offAt||0)<6e4)throw Object.assign(new Error('off'),{plyst:AI.offWhy||'off'});
+  const lim=aiAllow();if(lim)throw Object.assign(new Error(lim),{plyst:'limit',msg:lim});
+  let model;try{model=await aiLoad()}catch(e){throw Object.assign(e,{plyst:'net'})}
+  const req={contents:[{role:'user',parts:(typeof parts==='string'?[{text:parts}]:parts)}]};
+  if(o.json)req.generationConfig={responseMimeType:'application/json',temperature:o.temp==null?.4:o.temp,maxOutputTokens:o.max||600};
+  else if(o.max)req.generationConfig={maxOutputTokens:o.max,temperature:o.temp==null?.7:o.temp};
+  try{
+    const r=await model.generateContent(req);const t=r.response.text();AI.state='ok';
+    if(!o.json)return t.trim();
+    const s=t.replace(/^```(?:json)?\s*|\s*```$/g,'');return JSON.parse(s);
+  }catch(e){window.__aiErr=String(e&&e.message||e).slice(0,300);const w=e.plyst||(e instanceof SyntaxError?'err':aiWhy(e));if(w==='off'||w==='check'){AI.state='off';AI.offWhy=w;AI.offAt=Date.now()}throw Object.assign(e,{plyst:w})}
+}
+function aiErrText(e){return e&&e.plyst==='limit'?e.msg:AI_MSG[e&&e.plyst]||AI_MSG.err}
+window.aiState=()=>({state:AI.state,model:AI_MODEL,sum:Object.keys(AI.sum).length,tags:Object.assign({},AI.tag),filter:AI.filter,sort:AI.sort,calls:aiLS('aiCalls',[]).length});
+/* --- titles: YouTube oEmbed (no key, CORS-enabled), cached --- */
+var aiMetaP={};
+function aiYtUrl(v){return 'https://www.youtube.com/watch?v='+v.id}
+function aiMeta(v){
+  const k=v.p+':'+v.id;if(AI.meta[k])return Promise.resolve(AI.meta[k]);
+  const c=aiLS('aiMeta',{});if(c[k]){AI.meta[k]=c[k];return Promise.resolve(c[k])}
+  if(v.p!=='yt')return Promise.resolve({title:'',author:''});
+  if(!aiMetaP[k])aiMetaP[k]=fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(aiYtUrl(v)),{referrerPolicy:'no-referrer'})
+    .then(r=>r.ok?r.json():null).then(j=>{const m={title:String(j&&j.title||'').slice(0,140),author:String(j&&j.author_name||'').slice(0,60)};
+      if(j){AI.meta[k]=m;const cc=aiLS('aiMeta',{});cc[k]=m;const ks=Object.keys(cc);if(ks.length>300)delete cc[ks[0]];aiLSset('aiMeta',cc)}return m})
+    .catch(()=>({title:'',author:''})).finally(()=>{delete aiMetaP[k]});
+  return aiMetaP[k];
+}
+function aiDesc(v,m){return NAMES[v.p]+(m&&m.title?' · “'+m.title+'”'+(m.author?' by '+m.author:''):' · '+v.url)}
+/* --- storage: groups/<gid>/ai/{sum,tag}/<videoKey>; falls back to this phone only if the rules don't allow it yet --- */
+function aiCache(){return 'ai:'+(gid||'')}
+function aiLocal(){const c=aiLS(aiCache(),{sum:{},tag:{}});return{sum:c.sum||{},tag:c.tag||{}}}
+function aiSaveLocal(){aiLSset(aiCache(),{sum:AI.sum,tag:AI.tag})}
+function startAI(id){
+  const l=aiLocal();AI.sum=l.sum;AI.tag=l.tag;
+  AI.ref=db.ref('groups/'+id+'/ai');
+  AI.ref.on('value',s=>{const v=s.val()||{};
+    const sum=v.sum||{},tag=v.tag||{};for(const k in sum)if(sum[k]&&sum[k].t)AI.sum[k]=sum[k];for(const k in tag)if(AI_TAGS.includes(tag[k]))AI.tag[k]=tag[k];
+    aiSaveLocal();aiPaint();if(cmKey)aiSumShow(cmKey)},()=>{});
+}
+function aiStore(kind,k,val){
+  if(kind==='sum')AI.sum[k]=val;else AI.tag[k]=val;aiSaveLocal();
+  if(AI.ref)AI.ref.child(kind+'/'+k).set(kind==='sum'?Object.assign({},val,{ts:firebase.database.ServerValue.TIMESTAMP}):val).catch(()=>{AI.shared=false});
+}
+function aiDrop(k){delete AI.sum[k];delete AI.tag[k];aiSaveLocal();if(AI.ref){AI.ref.child('sum/'+k).remove().catch(()=>{});AI.ref.child('tag/'+k).remove().catch(()=>{})}}
+function aiDropAll(){AI.sum={};AI.tag={};aiSaveLocal();if(AI.ref)AI.ref.remove().catch(()=>{})}
+/* push keys carry their creation time: links added in the last day get a ✦ "summarize me" dot */
+var PUSHC='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+function aiKeyTime(k){if(!k||k.length<20)return 0;let t=0;for(let i=0;i<8;i++){const n=PUSHC.indexOf(k[i]);if(n<0)return 0;t=t*64+n}return t}
+function aiIsNew(v){const t=aiKeyTime(v.key);return t&&srvNow()-t<864e5&&srvNow()-t>-6e4}
+/* --- list rows: tag pill, ✦ dot on new unsummarized YouTube links, filter + sort --- */
+function aiDecor(li,v){
+  const th=li.querySelector('.th');if(!th)return;
+  let tg=th.querySelector('.aitg'),sp=th.querySelector('.aisp');const tag=AI.tag[v.key];
+  if(tag){if(!tg){tg=document.createElement('span');tg.className='aitg';th.append(tg)}tg.textContent=tag}else if(tg)tg.remove();
+  li.dataset.tag=tag||'';
+  const want=v.p==='yt'&&!AI.sum[v.key]&&aiIsNew(v)&&AI.state!=='off';
+  if(want&&!sp){sp=document.createElement('span');sp.className='aisp';sp.textContent='✦';sp.title='New link: tap for an AI summary';sp.setAttribute('role','button');sp.setAttribute('aria-label','Summarize this new link with AI');
+    sp.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();cmOpen(v.key);aiSummarize(v.key)},true);th.append(sp)}
+  else if(!want&&sp)sp.remove();
+}
+function aiPaint(){
+  document.querySelectorAll('#list li').forEach(li=>{const v=list.find(x=>x.key===li.dataset.k);if(v)aiDecor(li,v)});
+  aiView();aiBar();
+}
+function aiView(){
+  const ul=$('list');if(!ul)return;const f=AI.filter;
+  if(f!=='all'&&!list.some(v=>AI.tag[v.key]===f))AI.filter='all';
+  ul.classList.toggle('aisort',AI.sort);
+  [...ul.children].forEach((li,i)=>{const t=li.dataset.tag||'';li.classList.toggle('aihide',AI.filter!=='all'&&t!==AI.filter);
+    li.style.setProperty('--o',AI.sort?((t?AI_TAGS.indexOf(t):AI_TAGS.length)*1000+i):i)});
+}
+function aiChip(txt,cls,fn,n){const b=document.createElement('button');b.type='button';b.className='aic'+(cls?' '+cls:'');b.textContent=txt;if(n!=null){const c=document.createElement('b');c.textContent=n;b.append(c)}b.onclick=fn;return b}
+function aiBar(){
+  const bar=$('aiBar');if(!bar)return;bar.textContent='';
+  if(!list.length){bar.hidden=true;return}bar.hidden=false;
+  const counts={};list.forEach(v=>{const t=AI.tag[v.key];if(t)counts[t]=(counts[t]||0)+1});
+  const untagged=list.filter(v=>!AI.tag[v.key]).length,tags=AI_TAGS.filter(t=>counts[t]);
+  if(untagged)bar.append(aiChip(AI.busy.tag?'Tagging':'Tag links','ai'+(AI.busy.tag?' busy':''),()=>aiTagAll(false),untagged));
+  if(tags.length){
+    bar.append(aiChip('All',AI.filter==='all'?'on':'',()=>{AI.filter='all';aiView();aiBar()},list.length));
+    tags.forEach(t=>bar.append(aiChip(t,AI.filter===t?'on':'',()=>{AI.filter=AI.filter===t?'all':t;aiView();aiBar();buzz(10)},counts[t])));
+    bar.append(aiChip(AI.sort?'Sorted by tag':'Sort by tag',AI.sort?'on':'',()=>{AI.sort=!AI.sort;aiView();aiBar();buzz(10)}));
+  }
+  bar.append(aiChip(AI.busy.sug?'Finding':'Similar','ai'+(AI.busy.sug?' busy':''),()=>aiSuggest()));
+}
+var aiRT=null;
+function aiAfterRender(){aiView();aiBar();clearTimeout(aiRT);aiRT=setTimeout(aiAuto,2500)}
+function aiAuto(){   /* auto-tag quietly while the list screen is open */
+  if(AI.state==='off'||AI.busy.tag||!gid||!list.some(v=>!AI.tag[v.key]))return;
+  if(window.pinScreen&&pinScreen()!==1)return;
+  if(Date.now()-AI.autoAt<12e4)return;AI.autoAt=Date.now();aiTagAll(true);
+}
+async function aiTagAll(quiet){
+  if(AI.busy.tag)return;const todo=list.filter(v=>!AI.tag[v.key]).slice(0,25);if(!todo.length)return;
+  AI.busy.tag=1;aiBar();
+  try{
+    const metas=await Promise.all(todo.map(aiMeta));
+    const lines=todo.map((v,i)=>(i+1)+'. '+aiDesc(v,metas[i])).join('\n');
+    const r=await aiAsk('Tag each video link with exactly one tag from this list: '+AI_TAGS.join(', ')+'.\nUse "Other" only if nothing fits. Reply as JSON: {"tags":["Music",...]} in the same order, one tag per line.\n\n'+lines,{json:true,max:300,temp:.1});
+    const out=Array.isArray(r)?r:(r&&r.tags)||[];let n=0;
+    todo.forEach((v,i)=>{const t=String(out[i]||'').trim(),T=AI_TAGS.find(x=>x.toLowerCase()===t.toLowerCase());if(T){aiStore('tag',v.key,T);n++}});
+    if(!quiet)say(n?'✦ Tagged '+n+' link'+(n>1?'s':'')+'. Tap a tag to filter.':'AI couldn’t tag these links.');
+  }catch(e){if(!quiet||e.plyst==='quota')say(aiErrText(e))}
+  finally{AI.busy.tag=0;aiPaint()}
+}
+/* --- summaries (long-press sheet) --- */
+function aiSumShow(k){
+  const box=$('aiSum');if(!box)return;box.textContent='';const v=list.find(x=>x.key===k);if(!v)return;
+  const s=AI.sum[k];
+  if(AI.busy['s'+k]){const d=document.createElement('div');d.className='aisc';d.innerHTML='<div>✦ AI summary</div>';const t=document.createElement('div');t.className='aiload';t.textContent=v.p==='yt'?'Watching the video':'Reading the link';d.append(t);box.append(d);return}
+  if(s&&s.t){const d=document.createElement('div');d.className='aisc';const h=document.createElement('div');h.textContent='✦ AI summary';
+    const who=document.createElement('span');who.textContent=(AI.tag[k]?AI.tag[k]+' · ':'')+'by Gemini';h.append(who);const t=document.createElement('div');t.className='aist';t.textContent=s.t;d.append(h,t);box.append(d);return}
+  const b=document.createElement('button');b.type='button';b.className='aisb';b.id='aiSumBtn';
+  if(v.p==='yt'){b.textContent='Summarize with AI';b.onclick=()=>aiSummarize(k)}
+  else{b.textContent='AI summaries work on YouTube links';b.disabled=true}
+  box.append(b);
+}
+async function aiSummarize(k){
+  const v=list.find(x=>x.key===k);if(!v||v.p!=='yt'||AI.busy['s'+k])return;
+  if(AI.sum[k]){aiSumShow(k);return}
+  AI.busy['s'+k]=1;if(cmKey===k)aiSumShow(k);buzz(12);
+  try{
+    const m=await aiMeta(v);
+    const r=await aiAsk([{fileData:{mimeType:'video/mp4',fileUri:aiYtUrl(v)}},
+      {text:'Summarize this video for friends in a group chat: 2 short, plain sentences, no spoilers of endings, no hashtags.'+(m.title?' Title: “'+m.title+'”.':'')+
+        ' Also pick one tag from: '+AI_TAGS.join(', ')+'. Reply as JSON {"summary":"...","tag":"..."}.'}],{json:true,max:400});
+    const t=String(r&&r.summary||'').trim().slice(0,600);if(!t)throw Object.assign(new Error('empty'),{plyst:'err'});
+    aiStore('sum',k,{t,by:cid});
+    const T=AI_TAGS.find(x=>x.toLowerCase()===String(r.tag||'').toLowerCase());if(T&&!AI.tag[k])aiStore('tag',k,T);
+  }catch(e){if(cmKey===k)cmNote(aiErrText(e));else say(aiErrText(e))}
+  finally{delete AI.busy['s'+k];if(cmKey===k)aiSumShow(k);aiPaint()}
+}
+/* --- similar videos: Gemini proposes, YouTube oEmbed verifies each one really exists before it is shown --- */
+async function aiSuggest(){
+  if(AI.busy.sug)return;const box=$('aiSug');
+  const yt=list.filter(v=>v.p==='yt').slice(-15);
+  if(!yt.length){say('Add a YouTube link first, then AI can find similar ones.');return}
+  AI.busy.sug=1;aiBar();
+  try{
+    const metas=await Promise.all(yt.map(aiMeta));
+    const r=await aiAsk('Our group playlist has these YouTube videos:\n'+yt.map((v,i)=>'- '+aiDesc(v,metas[i])).join('\n')+
+      '\n\nSuggest 6 other real, popular, public YouTube videos we would probably enjoy (not already listed). Only use videos you are confident exist. Reply as JSON {"videos":[{"url":"https://www.youtube.com/watch?v=...","title":"...","why":"few words"}]}.',{json:true,max:700,temp:.8});
+    const cand=(r&&r.videos||[]).slice(0,8),out=[],seen=new Set(list.filter(v=>v.p==='yt').map(v=>v.id));
+    await Promise.all(cand.map(async c=>{const p=parse(String(c&&c.url||''));if(!p||p.p!=='yt'||seen.has(p.id))return;seen.add(p.id);
+      const m=await aiMeta({p:'yt',id:p.id});if(m&&m.title)out.push({v:p,m,why:String(c.why||'').slice(0,60),u:String(c.url)})}));
+    aiSugShow(out.slice(0,4));
+  }catch(e){say(aiErrText(e))}
+  finally{AI.busy.sug=0;aiBar()}
+}
+function aiSugShow(items){
+  const box=$('aiSug');box.textContent='';box.hidden=false;
+  const h=document.createElement('div');h.className='aish';const b=document.createElement('b');b.textContent='✦ Similar videos';const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Close suggestions');x.onclick=()=>{box.hidden=true};h.append(b,x);box.append(h);
+  if(!items.length){const e=document.createElement('div');e.className='aiemp';e.textContent='No good matches this time. Tap Similar to try again.';box.append(e);return}
+  items.forEach(it=>{const r=document.createElement('div');r.className='aisr';const th=mkThumb(Object.assign({},it.v,{url:it.u}),-1);th.onclick=null;
+    const tt=document.createElement('div');tt.className='tt';tt.textContent=it.m.title;const i=document.createElement('i');i.textContent=(it.m.author||'')+(it.why?' · '+it.why:'');tt.append(i);
+    const a=document.createElement('button');a.type='button';a.textContent='Add';a.onclick=()=>{if(add(it.u)!==false||list.some(v=>v.p==='yt'&&v.id===it.v.id)){a.textContent='Added ✓';a.classList.add('done');a.disabled=true;buzz(14)}};
+    r.append(th,tt,a);box.append(r)});
+}
+/* --- @AI in group chat: the sender's phone asks Gemini and posts the reply, marked as AI --- */
+function aiIsMsg(m){return !!m&&(m.ai===true||(m.n===AI_NAME&&/^✦ /.test(m.t||'')))}
+var aiChatAt=0;
+function aiMaybeReply(text){
+  if(!/(^|\s)@ai\b/i.test(text||''))return;
+  if(Date.now()-aiChatAt<8000){chatNote('AI is still thinking about the last one.');return}aiChatAt=Date.now();
+  const hist=cmsgs.filter(m=>m.t&&!m.del).slice(-20).map(m=>(aiIsMsg(m)?'AI':(m.n||'Someone'))+': '+String(m.t).replace(/^✦ /,'').slice(0,300));
+  if(!hist.length||hist[hist.length-1].indexOf(text.slice(0,40))<0)hist.push((myName||'Me')+': '+text);
+  const cur=idx>=0&&list[idx];
+  aiTyping(true);
+  Promise.all(list.slice(-12).map(aiMeta)).then(ms=>{
+    const pl=list.slice(-12).map((v,i)=>'- '+aiDesc(v,ms[i])).join('\n');
+    return aiAsk('You are Plyst AI, a friendly, brief assistant inside a group chat where friends share and watch videos together. Reply to the latest message that mentions @AI. Keep it under 60 words, casual, no markdown. If asked for videos, suggest real ones by name.\n'+
+      (pl?'\nTheir playlist:\n'+pl+'\n':'')+(cur?'Now playing: '+aiDesc(cur,AI.meta[cur.p+':'+cur.id])+'\n':'')+'\nChat:\n'+hist.join('\n')+'\nAI:',{max:220});
+  }).then(t=>{t=String(t||'').replace(/^AI:\s*/i,'').trim().slice(0,480);if(!t)throw Object.assign(new Error('empty'),{plyst:'err'});
+    const o={n:AI_NAME,t,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP,ai:true};stickBottom=true;
+    return sendMsgQuiet(o).catch(()=>sendMsgQuiet({n:AI_NAME,t:'✦ '+t,c:cid,u:cid,ts:firebase.database.ServerValue.TIMESTAMP}));  /* older rules: no 'ai' field yet */
+  }).catch(e=>chatNote('✦ '+aiErrText(e))).finally(()=>aiTyping(false));
+}
+function sendMsgQuiet(o){const r=cref.push();return r.set(o).then(()=>r.key)}
+var aiWaitEl=null;
+function aiTyping(on){AI.wait=on;if(on){if(!aiWaitEl){const el=document.createElement('div');el.id='aiWait';el.className='m ai aiwait';const b=document.createElement('b');b.textContent=AI_NAME;const s=document.createElement('span');s.className='mt';s.textContent='thinking…';el.append(b,s);aiWaitEl=el}aiWaitShow()}else if(aiWaitEl)aiWaitEl.remove()}
+function aiWaitShow(){if(AI.wait&&aiWaitEl){const box=$('cmsgs');box.append(aiWaitEl);box.scrollTop=box.scrollHeight}}
+
+/* ===== voice commands: tap the mic, say "play", "pause", "next", "next page", "settings"… (Android recognizer in the app, Web Speech in Chrome) ===== */
+var VC={on:false,heard:'',hudT:null,done:false};
+var VC_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path d="M19.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor" stroke-width="0"/></svg>';
+function vcHud(txt,mode,ms){const h=$('vcHud');if(!h)return;h.innerHTML='<i>'+VC_MIC+'</i>';const s=document.createElement('span');
+  if(Array.isArray(txt)){s.append(document.createTextNode(txt[0]));const e=document.createElement('em');e.textContent=txt[1];s.append(e)}else s.textContent=txt;
+  h.append(s);h.className=mode||'';h.hidden=false;clearTimeout(VC.hudT);if(ms)VC.hudT=setTimeout(()=>{h.hidden=true},ms)}
+function vcUI(on){VC.on=on;document.querySelectorAll('.vcb').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+function vcStart(){
+  if(!MIC.mode){vcHud('Voice commands need Chrome or the Plyst app.','',3000);return}
+  if(MIC.on||MIC.acc)micStop(true);
+  VC.heard='';VC.done=false;vcUI(true);buzz(14);vcHud(['Listening… ','try “next video”'],'listen');
+  const lang=navigator.language||'en-US';
+  if(MIC.mode==='native'){try{window.PlystNative.listen(lang)}catch(e){vcSpeech('error','unavailable');vcSpeech('end','')}return}
+  try{const R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();VC.rec=R;R.lang=lang;R.interimResults=true;R.continuous=false;R.maxAlternatives=3;
+    R.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;vcSpeech(e.results[e.results.length-1].isFinal?'final':'partial',t)};
+    R.onerror=e=>vcSpeech('error',e.error==='not-allowed'||e.error==='service-not-allowed'?'permission':e.error);
+    R.onend=()=>{VC.rec=null;vcSpeech('end','')};R.start();
+  }catch(e){vcSpeech('error','unavailable');vcSpeech('end','')}
+}
+function vcStop(){try{if(MIC.mode==='native')window.PlystNative.stopListening();else if(VC.rec)VC.rec.stop()}catch(e){}}
+function vcSpeech(type,text){
+  if(type==='partial'){VC.heard=text||'';vcHud(['“'+VC.heard+'”',''],'listen');return}
+  if(type==='final'){VC.heard=text||'';if(!VC.done){VC.done=true;vcRun(VC.heard)}return}
+  if(type==='error'){VC.done=true;const m={permission:'Microphone is blocked. Allow it for Plyst in your phone’s settings.','no-match':'Didn’t catch that. Tap the mic and try again.','no-speech':'Didn’t hear anything. Tap the mic and try again.',network:'Voice commands need an internet connection.',unavailable:'Voice commands aren’t available on this phone.',busy:'The microphone is busy. Try again in a moment.'};
+    if(text==='aborted'||text==='client'){$('vcHud').hidden=true}else vcHud(m[text]||'Voice stopped.','',3800);return}
+  if(type==='end'){vcUI(false);if(!VC.done&&VC.heard){VC.done=true;vcRun(VC.heard)}else if(!VC.done){VC.done=true;vcHud('Didn’t hear anything. Tap the mic and try again.','',2600)}}
+}
+var _plystSpeech=window.plystSpeech;
+window.plystSpeech=(type,text)=>{if(VC.on||(type!=='end'&&VC.rec))return vcSpeech(type,text);return _plystSpeech(type,text)};
+var VC_NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,first:1,second:2,third:3,fourth:4,fifth:5,last:-1};
+function vcParse(raw){
+  const t=' '+String(raw||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()+' ';
+  const has=re=>re.test(t);
+  let m=t.match(/ (?:play|open|watch|go to) (?:video |number |link |song )*(\d+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|last) /);
+  if(m){const n=/^\d+$/.test(m[1])?+m[1]:VC_NUM[m[1]];return{cmd:'playn',n}}
+  if(has(/ (next|previous|prev|last|other) (page|screen) | (turn|flip) (the )?page | swipe (left|right)? ?$/))return{cmd:has(/ previous| prev| last| back| right /)?'pageprev':'pagenext'};
+  if(has(/ (settings|options|preferences) /))return{cmd:'settings'};
+  if(has(/ (thumb )?timer /))return{cmd:'timer'};
+  if(has(/ (show |open )?(the )?(list|playlist|links) /)&&!has(/ (add|clear) /))return{cmd:'list'};
+  if(has(/ (open |show )?(the )?chat /))return{cmd:'chat'};
+  if(has(/ (go )?(home|watch screen|video screen) /))return{cmd:'watch'};
+  if(has(/ (summari[sz]e|summary|what is this|what s this) /))return{cmd:'summary'};
+  if(has(/ (similar|suggest|recommend)/))return{cmd:'suggest'};
+  if(has(/ (tag|sort|organi[sz]e) /))return{cmd:'tag'};
+  if(has(/ (close|done|cancel|dismiss) /))return{cmd:'close'};
+  if(has(/ (next|skip)( video| one| song)? /))return{cmd:'next'};
+  if(has(/ (previous|prev|go back|back|last one|last video|rewind) /))return{cmd:'prev'};
+  if(has(/ (pause|stop|hold on|wait) /))return{cmd:'pause'};
+  if(has(/ (play|resume|start|continue|go) /))return{cmd:'play'};
+  return null;
+}
+var VC_LBL={play:'▶ Play',pause:'⏸ Pause',next:'⏭ Next video',prev:'⏮ Previous video',pagenext:'↻ Next page',pageprev:'↺ Previous page',watch:'Watch',list:'List',timer:'Thumb Timer',settings:'Settings',chat:'Chat',close:'Closed',summary:'✦ Summary',suggest:'✦ Similar videos',tag:'✦ Tagging links',playn:'▶ Playing #'};
+function vcRun(raw){
+  const c=vcParse(raw);
+  if(c){vcDo(c,raw);return}
+  if(AI.state==='off'||!String(raw||'').trim()){vcHud(['“'+raw+'” ','· try play, pause, next, next page'],'',3600);return}
+  vcHud(['“'+raw+'” ','✦ thinking…'],'listen');
+  aiAsk('A video playlist app understands these voice commands: play, pause, next, prev, pagenext, pageprev, watch, list, timer, settings, chat, close, summary, suggest, tag, playn (play item number n). The user said: "'+String(raw).slice(0,200)+'". Reply as JSON {"cmd":"<one command or none>","n":<number or null>}.',{json:true,max:60,temp:0})
+    .then(r=>{const k=r&&String(r.cmd||'');if(VC_LBL[k]){vcDo({cmd:k,n:r.n|0},raw,true)}else vcHud(['“'+raw+'” ','· not a command'],'',3200)})
+    .catch(e=>vcHud(['“'+raw+'” ','· try play, pause, next, next page'],'',3600));
+}
+function vcOverlayOpen(){return ['setOv','cmOv','pv','rp','acts'].some(id=>$(id)&&!$(id).hidden)}
+function vcDo(c,raw,viaAI){
+  const go=n=>{if(window.pinGo&&pinScreen()!==n)pinGo(n)},v=idx>=0?list[idx]:null;let label=VC_LBL[c.cmd];
+  const ytSt=()=>{try{return ytPlayer&&ytPlayer.getPlayerState?ytPlayer.getPlayerState():-9}catch(e){return -9}};
+  switch(c.cmd){
+    case 'play':go(0);if(!list.length){label='Add a video first';break}
+      if(v&&v.p==='yt'&&ytSt()!==-9&&ytSt()!==5&&ytSt()!==0){try{ytPlayer.playVideo()}catch(e){}}else if(idx<0)playAt(0);else if(v&&v.p!=='yt')playAt(idx);break;
+    case 'pause':if(v&&v.p==='yt'){try{ytPlayer.pauseVideo()}catch(e){}}else if(v){stopAll();label='⏹ Stopped'}break;
+    case 'next':go(0);if(!list.length){label='Add a video first';break}next();break;
+    case 'prev':go(0);if(!list.length){label='Add a video first';break}playAt(Math.max(0,idx-1));break;
+    case 'playn':{let n=c.n===-1?list.length:c.n;if(!(n>=1&&n<=list.length)){label='No video #'+(c.n>0?c.n:'?');break}go(0);playAt(n-1);label+=n;break}
+    case 'pagenext':if(window.pinGo)pinGo((pinScreen()+1)%3);break;
+    case 'pageprev':if(window.pinGo)pinGo((pinScreen()+2)%3);break;
+    case 'watch':go(0);break;
+    case 'list':go(1);break;
+    case 'timer':go(2);break;
+    case 'settings':if(!$('setOv').hidden)break;go(1);setTimeout(()=>$('setBtn').click(),window.pinGo&&pinScreen()!==1?450:0);break;
+    case 'chat':go(0);setTimeout(()=>{if($('chat').hidden)$('chatBtn').click()},window.pinGo?380:0);break;
+    case 'close':if(!$('setOv').hidden)$('setX').click();else if(!$('cmOv').hidden)cmClose();else if(vcOverlayOpen())history.back();else if(!$('chat').hidden){if(typeof kbClose==='function')kbClose();$('chatBtn').click()}break;
+    case 'summary':{const k=v?v.key:null;if(!k||v.p!=='yt'){label='Play a YouTube video first';break}go(1);setTimeout(()=>{cmOpen(k);aiSummarize(k)},window.pinGo?450:0);break}
+    case 'suggest':go(1);aiSuggest();break;
+    case 'tag':go(1);aiTagAll(false);break;
+  }
+  buzz(16);vcHud(['“'+raw+'” ','→ '+label+(viaAI?' ✦':'')],'',2400);VC.last=c;
+}
+window.vcTest=(t)=>{VC.done=true;vcRun(t);return vcParse(t)};
+window.vcState=()=>({on:VC.on,last:VC.last||null,hud:$('vcHud').hidden?'':$('vcHud').textContent,mode:MIC.mode});
+document.querySelectorAll('.vcb').forEach(b=>{b.innerHTML=VC_MIC;b.hidden=!MIC.mode;b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=e=>{e.stopPropagation();if(VC.on)vcStop();else vcStart()}});
+
 /* ===== link comments: long-press a list row (or tap its 💬 chip) to read / add comments; @ tags group members.
    Stored at groups/<gid>/comments/<videoKey>/<pushId> {by,name,t,text,mentions[]}. Last-seen per link is kept locally. */
 var cmAt=0,cmAll={},cmInit=false,cmSeen={},cmKey=null,cmOpenSeen=0,cmToastT=null;
@@ -1913,7 +2306,7 @@ function cmOpen(k){
   $('cmMent').hidden=true;$('cmNote').textContent='';
   const was=$('cmOv').hidden;$('cmOv').hidden=false;cmAt=Date.now();
   if(was){try{history.pushState(Object.assign({},history.state,{plystCm:1}),'')   /* keep plystPin so the wheel's Back handler leaves this entry alone */}catch(e){}}
-  cmRender(true);
+  cmRender(true);aiSumShow(k);
 }
 function cmClose(fromPop){
   if($('cmOv').hidden)return;
